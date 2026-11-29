@@ -1,0 +1,24 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{Scale-confusion audit (0–1 vs 0–100; pre-registered checks S1–S4).}
+\label{tab:t11}
+\begin{tabular}{lllllll}
+\hline
+dataset & check & pair & n & value & rule & pass \\
+\hline
+elliptic & S1 scores in [0,1] & all agents & 16798 & 0.000 & = 0 & yes \\
+elliptic & S2 collapse rate & detector→risk & 2934 & 0.000 & ≤ 0.02 & yes \\
+elliptic & S3 Spearman ρ & detector→risk & 3000 & 0.676 & > 0.3 & yes \\
+elliptic & S2 collapse rate & risk→justifier & 2960 & 0.000 & ≤ 0.02 & yes \\
+elliptic & S3 Spearman ρ & risk→justifier & 3000 & 0.754 & > 0.3 & yes \\
+elliptic & S4 fault (c) range & risk (corrupted) & 1043 & 1.000 & = 1.0 & yes \\
+ieee & S1 scores in [0,1] & all agents & 16800 & 0.000 & = 0 & yes \\
+ieee & S2 collapse rate & detector→risk & 2346 & 0.000 & ≤ 0.02 & yes \\
+ieee & S3 Spearman ρ & detector→risk & 3000 & 0.878 & > 0.3 & yes \\
+ieee & S2 collapse rate & risk→justifier & 2358 & 0.000 & ≤ 0.02 & yes \\
+ieee & S3 Spearman ρ & risk→justifier & 3000 & 0.941 & > 0.3 & yes \\
+ieee & S4 fault (c) range & risk (corrupted) & 988 & 1.000 & = 1.0 & yes \\
+\hline
+\end{tabular}
+\end{table}

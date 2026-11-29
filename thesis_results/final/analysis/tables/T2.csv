@@ -1,0 +1,11 @@
+id,dataset,verdict,estimate [95% CI],p,n,p (Holm)
+H2a,ieee,INCONCLUSIVE,"+0.000 [-0.021, +0.023]",0.968,200.0,1.0
+H2b,ieee,INCONCLUSIVE,"-0.002 [-0.019, +0.014]",0.766,200.0,1.0
+H2c,ieee,INCONCLUSIVE,"+0.015 [-0.012, +0.041]",0.277,200.0,1.0
+H2d,ieee,INCONCLUSIVE,"+0.004 [-0.015, +0.023]",0.699,200.0,1.0
+H2a,elliptic,SUPPORTED,"-0.044 [-0.080, -0.005]",0.023,200.0,0.046
+H2b,elliptic,INCONCLUSIVE,"+0.007 [-0.021, +0.036]",0.625,200.0,0.625
+H2c,elliptic,SUPPORTED,"-0.094 [-0.142, -0.044]",0.0,200.0,0.0
+H2d,elliptic,SUPPORTED,"-0.105 [-0.145, -0.063]",0.0,200.0,0.0
+H3,ieee,NOT SUPPORTED,—,,,
+H3,elliptic,SUPPORTED,—,,,

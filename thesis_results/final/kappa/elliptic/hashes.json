@@ -1,0 +1,13 @@
+{
+  "prepared_at": "2026-10-05T19:50:30+00:00",
+  "source_sheet_sha256": "637c8711e50fbd3d553f6be59e1d1ba5432bf7dbd2252d629076c1cc79356f15",
+  "blind_sheet_sha256": "494412c0bc89dbb2d58a1417b4387c2e67f09ad2e91856dfbdb381eb1af8831c",
+  "blind_text_sha256": "1c824ae7ff5d7055f91b919407ba11d377f62115009f7e1caabde4f77739ddfc",
+  "key_sha256": "99121b179745c4448d0d1fb0984d6c350e664edac61fa4ff8ac902f97385ad34",
+  "n_items": 50,
+  "shuffle_seed": 20261004,
+  "rule": "1 = every factual claim in the rationale is supported by the case evidence, else 0",
+  "merged_at": "2026-10-31T15:55:07+00:00",
+  "labelled_sheet_sha256": "6bb9c646bf7e8406f2bba059c317174119dee6ab1edf4a2bd7774682d810c748",
+  "n_faithful": 8
+}

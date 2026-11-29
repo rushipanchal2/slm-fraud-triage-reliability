@@ -1,0 +1,13 @@
+{
+  "audit_verdict": "FAIL",
+  "condition_runs_expected": 52,
+  "missing_runs": 0,
+  "coverage": 1.0,
+  "parse_fail_rate": 0.024067164179104476,
+  "abstention_rate": 7.462686567164179e-05,
+  "test_tuned_thresholds": 0,
+  "n_rows": 26800,
+  "quality_score": 97.6,
+  "formula": "100 x coverage x (1 - parse_fail) x (1 - abstention) x [no test-tuned thresholds]",
+  "audit_note": "FAIL only on class (a) parse-fail: treated as a fault effect (decision log 6 Oct, post hoc); sensitivity without parse-fail rows in T18"
+}

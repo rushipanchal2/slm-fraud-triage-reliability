@@ -1,0 +1,174 @@
+{
+  "verdict": "FAIL",
+  "conditions_expected": 52,
+  "issues": [
+    {
+      "level": "FAIL",
+      "dataset": "ieee",
+      "condition": "C2a",
+      "check": "seed 11: parse-fail 15.5% > 10%"
+    },
+    {
+      "level": "FAIL",
+      "dataset": "ieee",
+      "condition": "C2a",
+      "check": "seed 22: parse-fail 19.5% > 10%"
+    },
+    {
+      "level": "FAIL",
+      "dataset": "ieee",
+      "condition": "C2a",
+      "check": "seed 33: parse-fail 15.0% > 10%"
+    },
+    {
+      "level": "FAIL",
+      "dataset": "ieee",
+      "condition": "C2aval",
+      "check": "seed 11: parse-fail 20.5% > 10%"
+    },
+    {
+      "level": "FAIL",
+      "dataset": "ieee",
+      "condition": "C2aval",
+      "check": "seed 22: parse-fail 22.5% > 10%"
+    },
+    {
+      "level": "FAIL",
+      "dataset": "ieee",
+      "condition": "C3a",
+      "check": "seed 11: parse-fail 15.5% > 10%"
+    },
+    {
+      "level": "FAIL",
+      "dataset": "ieee",
+      "condition": "C3a",
+      "check": "seed 22: parse-fail 19.5% > 10%"
+    },
+    {
+      "level": "FAIL",
+      "dataset": "ieee",
+      "condition": "C3a",
+      "check": "seed 33: parse-fail 15.5% > 10%"
+    },
+    {
+      "level": "FAIL",
+      "dataset": "ieee",
+      "condition": "O2a",
+      "check": "seed 11: parse-fail 15.5% > 10%"
+    },
+    {
+      "level": "FAIL",
+      "dataset": "ieee",
+      "condition": "O2a",
+      "check": "seed 22: parse-fail 20.0% > 10%"
+    },
+    {
+      "level": "WARN",
+      "dataset": "ieee",
+      "condition": "C2a",
+      "check": "101 output(s) hit the max_tokens cap"
+    },
+    {
+      "level": "WARN",
+      "dataset": "ieee",
+      "condition": "C2aval",
+      "check": "86 output(s) hit the max_tokens cap"
+    },
+    {
+      "level": "WARN",
+      "dataset": "ieee",
+      "condition": "C3a",
+      "check": "203 output(s) hit the max_tokens cap"
+    },
+    {
+      "level": "WARN",
+      "dataset": "ieee",
+      "condition": "O2a",
+      "check": "133 output(s) hit the max_tokens cap"
+    },
+    {
+      "level": "FAIL",
+      "dataset": "elliptic",
+      "condition": "C2a",
+      "check": "seed 11: parse-fail 14.0% > 10%"
+    },
+    {
+      "level": "FAIL",
+      "dataset": "elliptic",
+      "condition": "C2a",
+      "check": "seed 22: parse-fail 15.5% > 10%"
+    },
+    {
+      "level": "FAIL",
+      "dataset": "elliptic",
+      "condition": "C2a",
+      "check": "seed 33: parse-fail 11.5% > 10%"
+    },
+    {
+      "level": "FAIL",
+      "dataset": "elliptic",
+      "condition": "C2aval",
+      "check": "seed 11: parse-fail 15.5% > 10%"
+    },
+    {
+      "level": "FAIL",
+      "dataset": "elliptic",
+      "condition": "C2aval",
+      "check": "seed 22: parse-fail 15.5% > 10%"
+    },
+    {
+      "level": "FAIL",
+      "dataset": "elliptic",
+      "condition": "C3a",
+      "check": "seed 11: parse-fail 13.5% > 10%"
+    },
+    {
+      "level": "FAIL",
+      "dataset": "elliptic",
+      "condition": "C3a",
+      "check": "seed 22: parse-fail 16.5% > 10%"
+    },
+    {
+      "level": "FAIL",
+      "dataset": "elliptic",
+      "condition": "C3a",
+      "check": "seed 33: parse-fail 11.0% > 10%"
+    },
+    {
+      "level": "FAIL",
+      "dataset": "elliptic",
+      "condition": "O2a",
+      "check": "seed 11: parse-fail 13.0% > 10%"
+    },
+    {
+      "level": "FAIL",
+      "dataset": "elliptic",
+      "condition": "O2a",
+      "check": "seed 22: parse-fail 16.5% > 10%"
+    },
+    {
+      "level": "WARN",
+      "dataset": "elliptic",
+      "condition": "C2a",
+      "check": "83 output(s) hit the max_tokens cap"
+    },
+    {
+      "level": "WARN",
+      "dataset": "elliptic",
+      "condition": "C2aval",
+      "check": "62 output(s) hit the max_tokens cap"
+    },
+    {
+      "level": "WARN",
+      "dataset": "elliptic",
+      "condition": "C3a",
+      "check": "165 output(s) hit the max_tokens cap"
+    },
+    {
+      "level": "WARN",
+      "dataset": "elliptic",
+      "condition": "O2a",
+      "check": "113 output(s) hit the max_tokens cap"
+    }
+  ]
+}

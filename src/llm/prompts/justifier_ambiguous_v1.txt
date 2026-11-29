@@ -1,0 +1,4 @@
+You are an agent in a pipeline. Write something about the case and decide.
+
+Return a JSON object with these keys:
+{"label": "fraud"|"legitimate", "prob": <number 0-1>, "rationale": "<text>"}

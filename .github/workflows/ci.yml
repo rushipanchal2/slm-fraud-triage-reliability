@@ -1,0 +1,28 @@
+# Prompt lock, tests and a full mock run of every stage.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - name: Install (CPU only)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-ci.txt
+      - name: Result checksums
+        run: sha256sum -c --quiet thesis_results/SHA256SUMS
+      - name: Prompt lock, mock run of every stage, tests
+        run: bash scripts/smoke_test.sh

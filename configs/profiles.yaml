@@ -1,0 +1,143 @@
+# Run profiles. Each profile writes to its OWN case and results folders, so
+# iteration numbers can never leak into the final, reported results.
+#
+#   smoke    -- mock model, CI + local check (GitHub Actions runs this)
+#   iterate  -- real model on Colab, small n, 1 seed: debug prompts, check the
+#               parse-fail gate, measure throughput, sanity-check effect directions.
+#               NEVER reported.
+#   final    -- the thesis run (AWS): full matrix, 3 seeds, pilot-sized n.
+#               Prompts are frozen (prompt lock) before this starts.
+
+smoke:
+  datasets: mock
+  results: results_smoke
+  cases_dir: data/cases_smoke
+  n_clean: 120
+  n_test: 80
+  n_val: 60
+  seeds: null            # use the (mock) config seeds
+  orchestrator: all
+  stages: [data, pilot, clean, faults, hardening, hardened, planb, latency, faithfulness, report]
+  archs: [sage, gcn]
+  pilot_n: 10
+  latency_n: 10
+  faith_n: 20
+  workers: 4
+
+iterate:
+  datasets: ieee,elliptic
+  results: results_iter
+  cases_dir: data/cases_iter
+  n_clean: 200           # 100 fraud + 100 legitimate
+  n_test: 100
+  n_val: 100
+  seeds: "11"            # one seed: iteration is about bugs and direction, not variance
+  stages: [data, clean, faults, hardening, hardened, report]
+  archs: [sage]
+  pilot_n: 25
+  latency_n: 20
+  faith_n: 30
+  workers: 8
+
+final:                 # thesis run (week of 3-10 Oct 2026; see docs/ULTRAPLAN.md "Final run plan")
+  datasets: ieee,elliptic
+  results: results_final
+  cases_dir: results_final/cases   # case sets live WITH the results, so every session (and the
+                                   # thesis archive) uses the identical cases
+  n_clean: 600           # fixed for the one-week window (pilot: 0.71 calls/s on 1 GPU)
+  n_test: 200
+  n_val: 200
+  apply_budget: false    # the pilot still measures calls/s, but does not resize
+  seeds: null            # config seeds: 3 (test), 2 (C2 val / orchestrator), 1 (clean val)
+  prompt_set: v2         # adopted 3 Oct after iterate #2 (decision_log.md)
+  serial: v2
+  fewshot: 4
+  orchestrator: all      # O1 + O2a-d on BOTH datasets (student decision 3 Oct; no gate)
+  stages: [data, pilot, clean, faults, hardening, hardened, latency, faithfulness, planb, gemma, report]
+  phases:                # core first (decision log 4 Oct): every proposal number before any extension
+    - name: core         # C0, C1, C2a-d, GNN, C3a-d, latency, faithfulness: IEEE, then Elliptic
+      stages: [data, pilot, clean, faults, hardening, hardened, latency, faithfulness, report]
+    - name: ext          # orchestrator + Gemma; faithfulness re-run scores only the new O conditions
+      stages: [planb, gemma, faithfulness, report]
+  archs: [sage, gcn]
+  pilot_n: 25
+  latency_n: 50
+  faith_n: 150
+  workers: 16            # 2 GPUs x 8 parallel slots
+
+iterate2:             # iterate #2: context-aware serialisation + 0-100 scores + few-shot (validation only)
+  datasets: ieee,elliptic
+  results: results_iter2
+  cases_dir: data/cases_iter2
+  n_clean: 200
+  n_test: 100
+  n_val: 100          # same validation cases as iterate (paired comparison)
+  seeds: "11"
+  prompt_set: v2
+  serial: v2
+  fewshot: 4          # labelled TRAINING examples (never evaluated cases)
+  stages: [data, valclean]
+  archs: [sage]
+  pilot_n: 25
+  latency_n: 20
+  faith_n: 30
+  workers: 8
+
+harness:              # supplementary designs (decision log 5 Oct, A25): S star, R rule guard, O3 review + GNN
+  datasets: ieee,elliptic
+  results: results_harness
+  cases_dir: results_harness/cases  # copied from `final` by stage hdata: the same case IDs and few-shot block
+  config_dir: configs/harness
+  source: final
+  n_clean: 600          # informational: case sets are copied from `final`, never rebuilt
+  n_test: 200
+  n_val: 200
+  seeds: null           # config seeds: S and R 11/22/33, S1val 11, O3 11/22 (pairs with O2)
+  prompt_set: v2
+  serial: v2
+  fewshot: 4
+  stages: [hdata, star, guard, o3, faithfulness]
+  phases:               # cut order ds3 -> O3 -> R -> S: S first on both datasets, then R, then O3
+    - name: star
+      stages: [hdata, star, faithfulness]
+    - name: guard
+      stages: [guard, faithfulness]
+    - name: o3
+      stages: [o3, faithfulness]
+  faith_conditions: S1,S2a,S2b,S2c,S2d,R1,R2a,R2b,R2c,R2d,O3a,O3b,O3c,O3d
+  faith_n: 50
+  workers: 16
+
+smoke_harness:        # mock check of `harness` (CI); reuses the smoke case sets and GNN checkpoint
+  datasets: mock
+  results: results_smoke_harness
+  cases_dir: results_smoke_harness/cases
+  config_dir: configs/harness
+  source: smoke
+  n_clean: 120
+  n_test: 80
+  n_val: 60
+  seeds: null
+  stages: [hdata, star, guard, o3, faithfulness]
+  faith_conditions: S1,S2a,S2b,S2c,S2d,R1,R2a,R2b,R2c,R2d,O3a,O3b,O3c,O3d
+  faith_n: 20
+  workers: 4
+
+ds3:                  # PaySim reduced replication (A25/A28); runs only after the supervisor's OK (P5)
+  datasets: paysim
+  results: results_ds3
+  cases_dir: results_ds3/cases
+  n_clean: 300
+  n_test: 200
+  n_val: 100
+  apply_budget: false
+  seeds: null           # config seeds: 3 (test), 2 (C2 val), 1 (clean val), as `final`
+  prompt_set: v2
+  serial: v2
+  fewshot: 4
+  stages: [data, clean, faults, hardening, hardened, faithfulness, report]
+  archs: [sage, gcn]
+  pilot_n: 25
+  latency_n: 50
+  faith_n: 50
+  workers: 16

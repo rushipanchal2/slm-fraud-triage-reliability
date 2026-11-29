@@ -1,0 +1,13 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{Run quality (from the automatic audit).}
+\label{tab:t8}
+\begin{tabular}{lllllllllll}
+\hline
+audit\_verdict & condition\_runs\_expected & missing\_runs & coverage & parse\_fail\_rate & abstention\_rate & test\_tuned\_thresholds & n\_rows & quality\_score & formula & audit\_note \\
+\hline
+FAIL & 52 & 0 & 1.000 & 0.024 & 0.000 & 0 & 26800 & 97.600 & 100 x coverage x (1 - parse\_fail) x (1 - abstention) x [no test-tuned thresholds] & FAIL only on class (a) parse-fail: treated as a fault effect (decision log 6 Oct, post hoc); sensitivity without parse-fail rows in T18 \\
+\hline
+\end{tabular}
+\end{table}

@@ -1,0 +1,46 @@
+/* Cards, banner, glossary terms and the animated pipeline. Works in light and dark themes. */
+.banner { background: linear-gradient(90deg,#DC2626,#F97066); color:#fff; font-weight:700;
+  padding:.55rem 1rem; border-radius:.6rem; letter-spacing:.02em; margin:.2rem 0 1rem; }
+.kpi-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin:.4rem 0 1rem; }
+.kpi { border-radius:14px; padding:14px 16px; background:rgba(148,163,184,.10);
+  border-left:6px solid var(--accent); box-shadow:0 1px 2px rgba(0,0,0,.06); transition:transform .2s; }
+.kpi:hover { transform:translateY(-2px); }
+.kpi-label { font-size:.82rem; opacity:.75; text-transform:uppercase; letter-spacing:.05em; }
+.kpi-value { font-size:2rem; font-weight:800; line-height:1.15; margin:.15rem 0; }
+.kpi-sub { font-size:.85rem; opacity:.8; }
+abbr.term { text-decoration: underline dotted #14B8A6; cursor:help; }
+.card { border-radius:14px; padding:14px 16px; margin-bottom:10px; background:rgba(148,163,184,.10);
+  border-left:6px solid var(--accent); }
+.card h4 { margin:0 0 .3rem; font-size:1rem; }
+.pill { display:inline-block; padding:.1rem .6rem; border-radius:999px; color:#fff; font-size:.78rem;
+  font-weight:700; background:var(--accent); margin-right:.4rem; }
+.bubble { border-radius:14px; padding:10px 14px; margin:6px 0; background:rgba(148,163,184,.12);
+  border-left:5px solid var(--accent); white-space:pre-wrap; font-size:.92rem; }
+.bubble.fault { background:rgba(220,38,38,.10); border-left-color:#DC2626; }
+.bubble .who { font-weight:700; margin-bottom:.2rem; }
+/* pipeline animation */
+.pipe svg { width:100%; height:auto; max-width:980px; }
+.pipe .packet { animation: travel 6s ease-in-out infinite; }
+.pipe .spark { animation: spark 6s ease-in-out infinite; transform-origin:center; transform-box:fill-box; }
+.pipe .flag { animation: flag 6s ease-in-out infinite; }
+@keyframes travel { 0%{transform:translateX(0)} 80%{transform:translateX(760px)} 100%{transform:translateX(760px)} }
+@keyframes spark { 0%,30%{opacity:0;transform:scale(.4)} 38%,55%{opacity:1;transform:scale(1.15)} 70%,100%{opacity:0} }
+@keyframes flag { 0%,50%{opacity:0} 60%,85%{opacity:1} 100%{opacity:0} }
+@media (prefers-reduced-motion: reduce) { .pipe .packet,.pipe .spark,.pipe .flag { animation:none; opacity:1; } }
+.health { border-radius:12px; padding:10px 12px; margin:.6rem 0 .3rem; font-size:.86rem;
+  background:color-mix(in srgb, var(--accent) 14%, transparent); border:1px solid var(--accent); }
+.whisk { position:relative; height:16px; margin:.35rem 0 .1rem; }
+.whisk .zero { position:absolute; top:0; bottom:0; width:2px; background:#64748B; }
+.whisk .bar { position:absolute; top:6px; height:4px; border-radius:2px; }
+.whisk .dot { position:absolute; top:2px; width:12px; height:12px; border-radius:50%; border:2px solid #fff; }
+.answer { border-radius:16px; padding:16px 18px; margin-bottom:12px; background:rgba(148,163,184,.10);
+  border-top:5px solid var(--accent); }
+.answer h3 { margin:0 0 .35rem; font-size:1.15rem; }
+.answer .ds { font-size:.8rem; text-transform:uppercase; letter-spacing:.05em; opacity:.7; margin-top:.4rem; }
+.answer .lights span { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:3px; }
+del.d { color:#DC2626; text-decoration:line-through; background:rgba(220,38,38,.10); }
+ins.i { color:#16A34A; text-decoration:none; background:rgba(22,163,74,.14); border-radius:3px; }
+.srcpill { border-radius:999px; padding:6px 12px; font-size:.85rem; margin-bottom:.4rem;
+  border:1px solid var(--accent); background:color-mix(in srgb, var(--accent) 12%, transparent); }
+.docx table { border-collapse:collapse; margin:.6rem 0; } .docx td, .docx th { border:1px solid rgba(148,163,184,.4); padding:4px 8px; }
+.docx mark { background:#FDE68A; color:#14213D; }

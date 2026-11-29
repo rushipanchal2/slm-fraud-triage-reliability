@@ -1,0 +1,55 @@
+dataset,rho,p,λ=0,λ=0.0005,λ=0.001,λ=0.002,λ=0.005,λ=0.01,λ=0.02,λ=0.05
+elliptic,5.0,0.0,tie C3/O,tie C3/O,tie C3/O,tie C3/C1,tie C3/C1,tie C3/C1,C3,C3
+elliptic,5.0,0.01,tie C3/O,tie C3/O,tie C3/O,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,C3
+elliptic,5.0,0.02,tie C3/O,tie C3/O,tie C3/O,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,C3
+elliptic,5.0,0.05,tie C3/O,tie C3/O,tie C3/O,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1
+elliptic,5.0,0.1,tie C3/O,tie C3/O,tie C3/O,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1
+elliptic,5.0,0.2,tie C3/O,tie C3/O,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C1/C3,C1
+elliptic,5.0,0.3,tie C3/O,tie C3/C1,tie C3/C1,tie C3/C1,tie C1/C3,tie C1/C3,C1,C1
+elliptic,5.0,0.4,tie O/C1,tie C1/C3,tie C1/C3,tie C1/C3,tie C1/C3,C1,C1,C1
+elliptic,5.0,0.5,tie C1/O,tie C1/O,tie C1/O,tie C1/O,C1,C1,C1,C1
+elliptic,20.0,0.0,tie C3/O,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,C3
+elliptic,20.0,0.01,tie C3/O,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,C3
+elliptic,20.0,0.02,tie C3/O,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1
+elliptic,20.0,0.05,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1
+elliptic,20.0,0.1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1
+elliptic,20.0,0.2,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C1/C3,C1
+elliptic,20.0,0.3,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C1/C3,tie C1/C3,C1,C1
+elliptic,20.0,0.4,tie C3/C1,tie C3/C1,tie C3/C1,tie C1/C3,tie C1/C3,tie C1/C3,C1,C1
+elliptic,20.0,0.5,tie C3/C1,tie C1/C3,tie C1/C3,tie C1/C3,tie C1/C3,C1,C1,C1
+elliptic,50.0,0.0,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1
+elliptic,50.0,0.01,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1
+elliptic,50.0,0.02,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1
+elliptic,50.0,0.05,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1
+elliptic,50.0,0.1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C1/C3
+elliptic,50.0,0.2,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C1/C3,tie C1/C3,C1
+elliptic,50.0,0.3,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C1/C3,tie C1/C3,C1
+elliptic,50.0,0.4,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C1/C3,C1,C1
+elliptic,50.0,0.5,tie C3/C1,tie C3/C1,tie C3/C1,tie C3/C1,tie C1/C3,tie C1/C3,C1,C1
+ieee,5.0,0.0,tie C1/O,tie C1/O,tie C1/O,tie C1/O,tie C1/O,C1,C1,C1
+ieee,5.0,0.01,tie C1/O,tie C1/O,tie C1/O,tie C1/O,tie C1/O,C1,C1,C1
+ieee,5.0,0.02,tie C1/O,tie C1/O,tie C1/O,tie C1/O,tie C1/O,C1,C1,C1
+ieee,5.0,0.05,tie C1/O,tie C1/O,tie C1/O,tie C1/O,tie C1/O,C1,C1,C1
+ieee,5.0,0.1,tie C1/O,tie C1/O,tie C1/O,tie C1/O,C1,C1,C1,C1
+ieee,5.0,0.2,tie C1/O,tie C1/O,tie C1/O,tie C1/O,C1,C1,C1,C1
+ieee,5.0,0.3,tie C1/O,tie C1/O,tie C1/O,tie C1/O,C1,C1,C1,C1
+ieee,5.0,0.4,tie C1/O,tie C1/O,tie C1/O,tie C1/O,C1,C1,C1,C1
+ieee,5.0,0.5,tie C1/O,tie C1/O,tie C1/O,tie C1/O,C1,C1,C1,C1
+ieee,20.0,0.0,tie C1/O,tie C1/O,tie C1/O,tie C1/O,tie C1/C3,tie C1/C3,tie C1/C3,C1
+ieee,20.0,0.01,tie C1/O,tie C1/O,tie C1/O,tie C1/O,tie C1/C3,tie C1/C3,tie C1/C3,C1
+ieee,20.0,0.02,tie C1/O,tie C1/O,tie C1/O,tie C1/O,tie C1/C3,tie C1/C3,C1,C1
+ieee,20.0,0.05,tie C1/O,tie C1/O,tie C1/O,tie C1/O,tie C1/C3,tie C1/C3,C1,C1
+ieee,20.0,0.1,tie C1/O,tie C1/O,tie C1/O,tie C1/O,tie C1/C3,C1,C1,C1
+ieee,20.0,0.2,tie C1/O,tie C1/O,tie C1/O,tie C1/O,tie C1/C3,C1,C1,C1
+ieee,20.0,0.3,tie C1/O,tie C1/O,tie C1/O,tie C1/O,C1,C1,C1,C1
+ieee,20.0,0.4,tie C1/O,tie C1/O,tie C1/O,tie C1/O,C1,C1,C1,C1
+ieee,20.0,0.5,tie C1/O,tie C1/O,tie C1/O,tie C1/O,C1,C1,C1,C1
+ieee,50.0,0.0,tie C1/O,tie C1/O,tie C1/O,tie C1/O,tie C1/C3,tie C1/C3,tie C1/C3,tie C1/C3
+ieee,50.0,0.01,tie C1/O,tie C1/O,tie C1/O,tie C1/O,tie C1/C3,tie C1/C3,tie C1/C3,tie C1/C3
+ieee,50.0,0.02,tie C1/O,tie C1/O,tie C1/O,tie C1/O,tie C1/C3,tie C1/C3,tie C1/C3,tie C1/C3
+ieee,50.0,0.05,tie C1/O,tie C1/O,tie C1/O,tie C1/O,tie C1/C3,tie C1/C3,tie C1/C3,C1
+ieee,50.0,0.1,tie C1/O,tie C1/O,tie C1/O,tie C1/O,tie C1/C3,tie C1/C3,tie C1/C3,C1
+ieee,50.0,0.2,tie C1/O,tie C1/O,tie C1/O,tie C1/O,tie C1/C3,tie C1/C3,C1,C1
+ieee,50.0,0.3,tie C1/O,tie C1/O,tie C1/O,tie C1/O,tie C1/C3,C1,C1,C1
+ieee,50.0,0.4,tie C1/O,tie C1/O,tie C1/O,tie C1/C3,tie C1/C3,C1,C1,C1
+ieee,50.0,0.5,tie C1/O,tie C1/C3,tie C1/C3,tie C1/C3,C1,C1,C1,C1

@@ -1,0 +1,18 @@
+# CPU-only set for GitHub Actions (mock model; no GPU, no Ollama, no downloads).
+# torch is installed separately from the CPU wheel index (see .github/workflows/ci.yml).
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+scipy>=1.11
+pydantic>=2.5
+pyyaml>=6.0
+networkx>=3.1
+pyarrow>=14.0
+matplotlib>=3.7
+langgraph>=0.2
+torch-geometric>=2.5
+pytest>=8.0
+openai>=1.30          # client round-robin test
+lightgbm>=4.0        # scripts/baseline_same_cases.py test
+streamlit>=1.50       # UI page tests (tests/test_ui.py)
+plotly>=5.20

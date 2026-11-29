@@ -1,0 +1,79 @@
+{
+  "n": {
+    "clean": 600,
+    "val": 200
+  },
+  "variants": {
+    "all": {
+      "n_features": "all",
+      "full_test_pr_auc_true_prevalence": 0.5134463764967131,
+      "full_test_roc_auc": 0.9009210373147868,
+      "iterations": 508
+    },
+    "topk": {
+      "n_features": 25,
+      "full_test_pr_auc_true_prevalence": 0.46899279559621115,
+      "full_test_roc_auc": 0.880301529695197,
+      "iterations": 766
+    }
+  },
+  "topk_features": [
+    "C1",
+    "V257",
+    "DeviceInfo",
+    "C14",
+    "C13",
+    "card2",
+    "card1",
+    "V258",
+    "TransactionAmt",
+    "addr1",
+    "D2",
+    "R_emaildomain",
+    "V246",
+    "V294",
+    "D15",
+    "id_31",
+    "P_emaildomain",
+    "V243",
+    "C4",
+    "V317",
+    "C8",
+    "card5",
+    "D1",
+    "D4",
+    "D10"
+  ],
+  "topk_matches_recomputed_ranking": false,
+  "topk_overlap_with_recomputed": 24,
+  "recomputed_topk": [
+    "C1",
+    "V257",
+    "C14",
+    "DeviceInfo",
+    "C13",
+    "V258",
+    "card2",
+    "card1",
+    "V244",
+    "TransactionAmt",
+    "addr1",
+    "R_emaildomain",
+    "V294",
+    "D2",
+    "D15",
+    "P_emaildomain",
+    "id_31",
+    "V243",
+    "C4",
+    "C8",
+    "D1",
+    "D10",
+    "V317",
+    "card5",
+    "D4"
+  ],
+  "seed": 42,
+  "pre_registered": "docs/decision_log.md 2026-10-04",
+  "exclusion": "LLM val cases removed from training and early stopping"
+}

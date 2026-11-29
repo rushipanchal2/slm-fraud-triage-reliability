@@ -1,0 +1,41 @@
+{
+  "n": {
+    "clean": 600,
+    "val": 200
+  },
+  "variants": {
+    "all": {
+      "n_features": "all",
+      "full_test_pr_auc_true_prevalence": 0.7866812978811658,
+      "full_test_roc_auc": 0.9277455032874484,
+      "iterations": 400
+    },
+    "topk": {
+      "n_features": 15,
+      "full_test_pr_auc_true_prevalence": 0.7946432796031936,
+      "full_test_roc_auc": 0.9401720459688896,
+      "iterations": 400
+    }
+  },
+  "topk_features": [
+    "local_53",
+    "local_90",
+    "local_5",
+    "local_22",
+    "local_2",
+    "local_59",
+    "local_80",
+    "local_55",
+    "local_61",
+    "local_76",
+    "local_46",
+    "local_77",
+    "local_52",
+    "local_40",
+    "local_3"
+  ],
+  "topk_matches_recomputed_ranking": true,
+  "seed": 42,
+  "pre_registered": "docs/decision_log.md 2026-10-04",
+  "exclusion": "LLM val cases removed from training and early stopping"
+}

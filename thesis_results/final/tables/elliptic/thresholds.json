@@ -1,0 +1,22 @@
+{
+  "single": {
+    "threshold": 0.73,
+    "source": "C0val validation"
+  },
+  "linear": {
+    "threshold": 0.88,
+    "source": "C1val validation"
+  },
+  "single_gemma": {
+    "threshold": 0.86,
+    "source": "G0val validation"
+  },
+  "linear_gemma": {
+    "threshold": 0.6900000000000001,
+    "source": "G1val validation"
+  },
+  "orchestrator": {
+    "threshold": 0.9,
+    "source": "O1val validation"
+  }
+}

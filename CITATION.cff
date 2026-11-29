@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the thesis."
+title: "Diagnosing and Hardening Failure Modes in Multi-Agent Small Language Model Pipelines for Financial Fraud Detection"
+type: software
+authors:
+  - family-names: Panchal
+    given-names: Rushikesh
+    affiliation: Liverpool John Moores University
+date-released: 2026-11-25

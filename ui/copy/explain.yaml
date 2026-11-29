@@ -1,0 +1,74 @@
+# Every plain-English sentence the UI shows lives here (one place to edit wording).
+story: >
+  Banks screen millions of card payments for fraud. This thesis tests whether a small *team* of
+  small AI models (a Detector, a Risk assessor and a Justifier, each passing a note to the next)
+  can do that job, what happens when one team member goes wrong on purpose, and whether a
+  watchdog, a graph neural network (GNN) that reads the team's conversation, can spot the
+  broken member and make it redo its work.
+
+steps:
+  - [Transaction, "A real (anonymised) payment or Bitcoin transfer is described in words."]
+  - [Detector, "Looks for fraud signals and scores them."]
+  - [Risk assessor, "Weighs the signals into a risk score and a suggested action."]
+  - [Justifier, "Gives the final verdict (fraud / legitimate) and explains why."]
+  - [Fault, "We break one step on purpose, the way real systems fail."]
+  - [Watchdog, "The GNN reads who said what, flags the broken agent and asks it to try again."]
+
+faults:
+  a: "Bad prompt: an agent gets vague instructions. It still answers in the right format, but worse — and it stays broken on a retry."
+  b: "Lost or garbled message: the note between two agents is dropped, cut short or paraphrased badly."
+  c: "Corrupted risk score: the risk number is replaced with a wrong value."
+  d: "Skipped step: the Justifier never runs; the verdict is taken straight from the risk score."
+
+glossary:
+  Agent: "One small AI model with one job in the team."
+  SLM: "Small language model: an AI text model small enough for one ordinary GPU (here Qwen3 4B)."
+  Pipeline: "The order in which the agents pass work to each other."
+  Single: "One model does the whole job alone (condition C0)."
+  Linear: "Detector → Risk → Justifier in a row (C1; C2 with a fault; C3 with fault + watchdog)."
+  Orchestrator: "A manager model reviews the team's work and can ask one agent to redo it (O1, O2)."
+  Fault: "A deliberate break in one step, from the MAST failure taxonomy."
+  MAST: "A published catalogue of how multi-agent AI systems fail; the four faults come from it."
+  GNN: "Graph neural network: reads the conversation as a graph (who said what to whom) to spot the broken agent."
+  Watchdog: "Our name for the GNN hardening layer."
+  PR-AUC: "How well fraud is ranked above legitimate cases, 0–1, higher is better. The headline score because fraud is rare."
+  F1: "Balance of catching fraud (recall) and not raising false alarms (precision), 0–1."
+  Precision: "Of the cases flagged as fraud, the share that really were fraud."
+  Recall: "Of the real fraud cases, the share that were caught."
+  Threshold: "The score above which a case is called fraud. Fixed in advance on clean validation cases."
+  CI: "95% confidence interval: the range the true value very likely sits in. If a difference's range crosses zero, we can't tell."
+  Seed: "A repeat of the same run with different randomness, to check results are stable."
+  Faithfulness: "Whether the written explanation is backed by the transaction's actual facts (checked by a judge model)."
+  Pre-registration: "Writing the hypotheses and pass/fail rules down before seeing results, so they can't be bent to fit."
+  Mock model: "A rule-based stand-in for the AI model, used to test the machinery in seconds. Its numbers mean nothing about real AI."
+
+verdicts:
+  SUPPORTED: "The data backs this hypothesis."
+  NOT SUPPORTED: "The data goes against it, or the effect is clearly absent."
+  INCONCLUSIVE: "Not enough evidence either way (the uncertainty range is too wide)."
+  DESCRIPTIVE: "A reported number, not a yes/no test."
+
+how_to_read:
+  detection: "Each bar is one setup. Longer = better at ranking fraud first. The thin whisker is the 95% range; overlapping whiskers mean the difference may be luck."
+  damage: "Each dot is how much a fault changed the score versus the same team without a fault. Left of the line = damage. If the whisker crosses the line, we can't be sure."
+  recovery: "Each dot is how much the watchdog won back versus the same fault without it. Right of the line = it helped."
+  pareto: "Up = catches more fraud, left = cheaper. Stars sit on the best-trade-off front: no other design is both better and cheaper."
+  threshold: "Move the slider to see the trade-off: lower = catch more fraud but more false alarms. The thesis uses the marked, pre-registered value."
+
+# Defence mode: likeliest examiner questions; each names the hypotheses whose verdicts answer it.
+backup_questions:
+  - q: "How do you know the effects are not luck?"
+    a: "Every comparison pairs the same cases and uses a 2,000-resample cluster bootstrap. A result counts only when its 95% range stays on one side of zero; the rules were written down before any result existed."
+    ids: [H2, H4]
+  - q: "Why a graph neural network instead of simple rules?"
+    a: "The GNN was compared with an MLP and a heuristic detector on held-out graphs (H5), and its ability to point at the broken agent was tested (H6)."
+    ids: [H5, H6]
+  - q: "Why these four faults?"
+    a: "They are four failure classes from the MAST taxonomy of multi-agent failures, each mapped to one hand-off in the pipeline (prompt, message, score, skipped step)."
+    ids: [H3]
+  - q: "Does this hold for another model?"
+    a: "The composition effect was re-tested with Gemma 3 4B as the backbone (H12)."
+    ids: [H12]
+  - q: "What does the protection cost?"
+    a: "Extra model calls and seconds per case are reported for the watchdog and the orchestrator (H9, scorecard)."
+    ids: [H9]

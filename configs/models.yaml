@@ -1,0 +1,29 @@
+# Single source of truth for model identity. Configs reference these blocks via
+# `model_ref`. The runner also asks the Ollama server for the live digest and
+# records it in every meta.json; colab/00_setup.py pastes the digests here.
+# backend: ollama (default, 4-bit GGUF Q4_K_M) | vllm (OpenAI-compatible server).
+# Never mix backends within one comparison.
+primary:
+  name: "hf.co/unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M"
+  digest: "PASTE_AFTER_PULL"
+  backend: ollama
+  base_url: "http://127.0.0.1:11434/v1"
+  temperature: 0.2
+  max_tokens: 250
+secondary:            # Tier 3 robustness check only
+  name: "gemma3:4b"
+  digest: "PASTE_AFTER_PULL"
+  backend: ollama
+  base_url: "http://127.0.0.1:11434/v1"
+  temperature: 0.2
+  max_tokens: 250
+judge:                # MUST be a different family from the pipeline model
+  name: "llama3.1:8b"
+  digest: "PASTE_AFTER_PULL"
+  backend: ollama
+  base_url: "http://127.0.0.1:11434/v1"
+  temperature: 0.0
+  max_tokens: 300
+embeddings:
+  primary: "all-MiniLM-L6-v2"
+  alternative: "all-mpnet-base-v2"

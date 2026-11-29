@@ -1,0 +1,315 @@
+{
+  "dataset": "ieee",
+  "arch": "sage",
+  "in_dim": 390,
+  "embed": true,
+  "n_train_graphs": 1600,
+  "n_test_graphs": 2400,
+  "gnn": {
+    "threshold": 0.7,
+    "test_overall": {
+      "precision": 0.8795546558704453,
+      "recall": 0.7211618257261411,
+      "f1": 0.7925216598267214,
+      "tp": 869,
+      "fp": 119,
+      "fn": 336,
+      "tn": 1080,
+      "false_isolation_rate_agent": 0.019849874895746456,
+      "false_isolation_rate_case": 0.09623430962343096,
+      "n_graphs": 2400
+    },
+    "test_by_class": {
+      "a": {
+        "precision": 0.9122807017543859,
+        "recall": 1.0,
+        "f1": 0.9541284403669724,
+        "tp": 312,
+        "fp": 30,
+        "fn": 0,
+        "tn": 258,
+        "false_isolation_rate_agent": 0.020161290322580645,
+        "false_isolation_rate_case": 0.10416666666666667,
+        "n_graphs": 600
+      },
+      "b": {
+        "precision": 0.8804347826086957,
+        "recall": 0.7714285714285715,
+        "f1": 0.8223350253807107,
+        "tp": 243,
+        "fp": 33,
+        "fn": 72,
+        "tn": 253,
+        "false_isolation_rate_agent": 0.022222222222222223,
+        "false_isolation_rate_case": 0.11228070175438597,
+        "n_graphs": 600
+      },
+      "c": {
+        "precision": 0.5094339622641509,
+        "recall": 0.09278350515463918,
+        "f1": 0.1569767441860465,
+        "tp": 27,
+        "fp": 26,
+        "fn": 264,
+        "tn": 286,
+        "false_isolation_rate_agent": 0.017229953611663355,
+        "false_isolation_rate_case": 0.0744336569579288,
+        "n_graphs": 600
+      },
+      "d": {
+        "precision": 0.9053627760252366,
+        "recall": 1.0,
+        "f1": 0.9503311258278145,
+        "tp": 287,
+        "fp": 30,
+        "fn": 0,
+        "tn": 283,
+        "false_isolation_rate_agent": 0.01982815598149372,
+        "false_isolation_rate_case": 0.09584664536741214,
+        "n_graphs": 600
+      }
+    },
+    "val_in_sample": {
+      "precision": 0.9151785714285714,
+      "recall": 0.7509157509157509,
+      "f1": 0.8249496981891348,
+      "tp": 615,
+      "fp": 57,
+      "fn": 204,
+      "tn": 726,
+      "false_isolation_rate_agent": 0.014318010550113038,
+      "false_isolation_rate_case": 0.07042253521126761,
+      "n_graphs": 1600
+    }
+  },
+  "mlp": {
+    "threshold": 0.39999999999999997,
+    "test_overall": {
+      "precision": 0.8736740597878495,
+      "recall": 0.7518672199170124,
+      "f1": 0.8082069580731489,
+      "tp": 906,
+      "fp": 131,
+      "fn": 299,
+      "tn": 1069,
+      "false_isolation_rate_agent": 0.021851542952460383,
+      "false_isolation_rate_case": 0.10543933054393305,
+      "n_graphs": 2400
+    },
+    "test_by_class": {
+      "a": {
+        "precision": 0.9090909090909091,
+        "recall": 0.9615384615384616,
+        "f1": 0.9345794392523366,
+        "tp": 300,
+        "fp": 30,
+        "fn": 12,
+        "tn": 259,
+        "false_isolation_rate_agent": 0.020161290322580645,
+        "false_isolation_rate_case": 0.10069444444444445,
+        "n_graphs": 600
+      },
+      "b": {
+        "precision": 0.8640776699029126,
+        "recall": 0.8476190476190476,
+        "f1": 0.8557692307692307,
+        "tp": 267,
+        "fp": 42,
+        "fn": 48,
+        "tn": 246,
+        "false_isolation_rate_agent": 0.028282828282828285,
+        "false_isolation_rate_case": 0.1368421052631579,
+        "n_graphs": 600
+      },
+      "c": {
+        "precision": 0.6341463414634146,
+        "recall": 0.17869415807560138,
+        "f1": 0.2788203753351206,
+        "tp": 52,
+        "fp": 30,
+        "fn": 239,
+        "tn": 280,
+        "false_isolation_rate_agent": 0.019880715705765408,
+        "false_isolation_rate_case": 0.09385113268608414,
+        "n_graphs": 600
+      },
+      "d": {
+        "precision": 0.9082278481012658,
+        "recall": 1.0,
+        "f1": 0.9519071310116086,
+        "tp": 287,
+        "fp": 29,
+        "fn": 0,
+        "tn": 284,
+        "false_isolation_rate_agent": 0.019167217448777262,
+        "false_isolation_rate_case": 0.0926517571884984,
+        "n_graphs": 600
+      }
+    },
+    "val_in_sample": {
+      "precision": 0.9603698811096433,
+      "recall": 0.8876678876678876,
+      "f1": 0.9225888324873096,
+      "tp": 727,
+      "fp": 30,
+      "fn": 92,
+      "tn": 752,
+      "false_isolation_rate_agent": 0.007535795026375283,
+      "false_isolation_rate_case": 0.03713188220230474,
+      "n_graphs": 1600
+    }
+  },
+  "heuristic": {
+    "threshold": 0.5,
+    "test_overall": {
+      "precision": 1.0,
+      "recall": 0.4049792531120332,
+      "f1": 0.5764914353219138,
+      "tp": 488,
+      "fp": 0,
+      "fn": 717,
+      "tn": 1195,
+      "false_isolation_rate_agent": 0.0,
+      "false_isolation_rate_case": 0.0,
+      "n_graphs": 2400
+    },
+    "test_by_class": {
+      "a": {
+        "precision": 1.0,
+        "recall": 0.32051282051282054,
+        "f1": 0.48543689320388356,
+        "tp": 100,
+        "fp": 0,
+        "fn": 212,
+        "tn": 288,
+        "false_isolation_rate_agent": 0.0,
+        "false_isolation_rate_case": 0.0,
+        "n_graphs": 600
+      },
+      "b": {
+        "precision": 1.0,
+        "recall": 0.32063492063492066,
+        "f1": 0.48557692307692313,
+        "tp": 101,
+        "fp": 0,
+        "fn": 214,
+        "tn": 285,
+        "false_isolation_rate_agent": 0.0,
+        "false_isolation_rate_case": 0.0,
+        "n_graphs": 600
+      },
+      "c": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 291,
+        "tn": 309,
+        "false_isolation_rate_agent": 0.0,
+        "false_isolation_rate_case": 0.0,
+        "n_graphs": 600
+      },
+      "d": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 287,
+        "fp": 0,
+        "fn": 0,
+        "tn": 313,
+        "false_isolation_rate_agent": 0.0,
+        "false_isolation_rate_case": 0.0,
+        "n_graphs": 600
+      }
+    },
+    "val_in_sample": {
+      "precision": 1.0,
+      "recall": 0.43223443223443225,
+      "f1": 0.6035805626598466,
+      "tp": 354,
+      "fp": 0,
+      "fn": 465,
+      "tn": 781,
+      "false_isolation_rate_agent": 0.0,
+      "false_isolation_rate_case": 0.0,
+      "n_graphs": 1600
+    }
+  },
+  "leave_one_fault_out": {
+    "a": {
+      "precision": 0.8431372549019608,
+      "recall": 0.4236453201970443,
+      "f1": 0.5639344262295082,
+      "tp": 86,
+      "fp": 16,
+      "fn": 117,
+      "tn": 189,
+      "false_isolation_rate_agent": 0.0160481444332999,
+      "false_isolation_rate_case": 0.04060913705583756,
+      "n_graphs": 400
+    },
+    "b": {
+      "precision": 0.9178082191780822,
+      "recall": 0.33004926108374383,
+      "f1": 0.4855072463768116,
+      "tp": 67,
+      "fp": 6,
+      "fn": 136,
+      "tn": 193,
+      "false_isolation_rate_agent": 0.006018054162487462,
+      "false_isolation_rate_case": 0.02030456852791878,
+      "n_graphs": 400
+    },
+    "c": {
+      "precision": 0.15384615384615385,
+      "recall": 0.009615384615384616,
+      "f1": 0.01809954751131222,
+      "tp": 2,
+      "fp": 11,
+      "fn": 206,
+      "tn": 186,
+      "false_isolation_rate_agent": 0.011088709677419355,
+      "false_isolation_rate_case": 0.03125,
+      "n_graphs": 400
+    },
+    "d": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp": 0,
+      "fp": 132,
+      "fn": 205,
+      "tn": 132,
+      "false_isolation_rate_agent": 0.13266331658291458,
+      "false_isolation_rate_case": 0.3230769230769231,
+      "n_graphs": 400
+    }
+  },
+  "leave_one_seed_out": {
+    "11": {
+      "precision": 0.8877887788778878,
+      "recall": 0.6625615763546798,
+      "f1": 0.7588152327221438,
+      "tp": 269,
+      "fp": 34,
+      "fn": 137,
+      "tn": 361,
+      "false_isolation_rate_agent": 0.017051153460381142,
+      "false_isolation_rate_case": 0.08375634517766498,
+      "n_graphs": 800
+    },
+    "22": {
+      "precision": 0.8695652173913043,
+      "recall": 0.6779661016949152,
+      "f1": 0.7619047619047619,
+      "tp": 280,
+      "fp": 42,
+      "fn": 133,
+      "tn": 347,
+      "false_isolation_rate_agent": 0.021137393054856568,
+      "false_isolation_rate_case": 0.10335917312661498,
+      "n_graphs": 800
+    }
+  }
+}

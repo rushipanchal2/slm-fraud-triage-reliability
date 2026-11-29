@@ -1,0 +1,162 @@
+# PRE-REGISTERED hypotheses for the final analysis (docs/ANALYSIS_PIPELINE_PLAN.md §3).
+# Committed on 2026-10-04, BEFORE any final result existed. Do not edit after results arrive;
+# any change must be logged in docs/decision_log.md as a post-hoc deviation.
+#
+# Evaluated by src/analysis/inference.py on the per-case results of one profile.
+#   kind            what is computed
+#   paired_diff     metric(comparison) - metric(baseline) over shared cases, cluster bootstrap
+#                   (cases = clusters, all seeds), thresholds from clean validation runs
+#   tiers           number of non-overlapping CI groups among the {fault} estimates of `of`
+#   recovery        share of lost F1 recovered: (F1 hardened - F1 faulted) / (F1 clean - F1 faulted)
+#                   plus paired_diff(faulted -> hardened)
+#   ablation        GNN detector F1 vs MLP and heuristic on held-out test graphs
+#   isolation       agent-level false isolation and isolation precision of the GNN detector
+#   descriptive     cost numbers only, no verdict beyond "reported"
+#   faith_diff      claim-level faithfulness(comparison) - (baseline), paired by case
+#   kappa           Cohen's kappa of the judge against the student's human labels
+#   sign_agreement  sign of diff(G0->G1) equals sign of diff(C0->C1), or both CIs include 0
+#   window_diff     metric in a later time window minus an earlier one (unpaired bootstrap)
+#   consistency     the listed hypotheses get the same verdict on every dataset
+#
+# Verdicts: SUPPORTED | NOT SUPPORTED | INCONCLUSIVE.
+#   expect: negative / positive  -> SUPPORTED if the 95% CI lies entirely on that side of 0;
+#                                   NOT SUPPORTED if it lies entirely on the other side;
+#                                   INCONCLUSIVE if it includes 0.
+#   expect: any (two-sided)      -> SUPPORTED if the CI excludes 0 (direction reported);
+#                                   NOT SUPPORTED if it includes 0 ("no difference detected").
+#   Missing prerequisite data    -> INCONCLUSIVE with the reason.
+# Holm-adjusted p-values (from the bootstrap) are reported for the families marked `holm: true`
+# as a sensitivity check; verdicts use the unadjusted CI rule.
+
+version: 1
+registered: "2026-10-04"
+primary_metric: pr_auc
+bootstrap:
+  n_boot: 2000
+  seed: 20261004
+  alpha: 0.05
+  clusters: case
+faults: [a, b, c, d]
+
+hypotheses:
+  - id: H1
+    question: Does composing agents (linear pipeline) change detection compared with a single SLM?
+    rq: RQ0
+    kind: paired_diff
+    baseline: C0
+    comparison: C1
+    metric: pr_auc
+    expect: any
+
+  - id: H2
+    question: Does fault class {fault} degrade the linear pipeline's F1?
+    rq: RQ1
+    kind: paired_diff
+    baseline: C1
+    comparison: "C2{fault}"
+    metric: f1
+    expect: negative
+    per_fault: true
+    holm: true
+
+  - id: H3
+    question: Are the fault classes distinguishable in impact (at least two tiers)?
+    rq: RQ1
+    kind: tiers
+    of: H2
+    min_tiers: 2
+
+  - id: H4
+    question: Does GNN hardening meaningfully recover the F1 lost to fault class {fault}?
+    rq: RQ2
+    kind: recovery
+    clean: C1
+    faulted: "C2{fault}"
+    hardened: "C3{fault}"
+    metric: f1
+    min_share: 0.25
+    per_fault: true
+    holm: true
+
+  - id: H5
+    question: Does the GNN detector add value over simpler detectors (MLP, heuristic)?
+    rq: RQ2
+    kind: ablation
+    arch: sage
+    margin: 0.02
+
+  - id: H6
+    question: Does the GNN detector isolate the faulty agent reliably?
+    rq: RQ2
+    kind: isolation
+    arch: sage
+    max_false_isolation: 0.20
+    min_precision: 0.60
+
+  - id: H7
+    question: Does the orchestrator topology change clean detection compared with the linear pipeline?
+    rq: Topology
+    kind: paired_diff
+    baseline: C1
+    comparison: O1
+    metric: pr_auc
+    expect: any
+
+  - id: H8
+    question: Under fault class {fault}, does orchestrator recovery differ from GNN-hardened linear recovery?
+    rq: Topology
+    kind: paired_diff
+    baseline: "C3{fault}"
+    comparison: "O2{fault}"
+    metric: f1
+    expect: any
+    per_fault: true
+    holm: true
+
+  - id: H9
+    question: What does the orchestrator cost relative to the GNN-hardened linear pipeline?
+    rq: Topology
+    kind: descriptive
+    baseline: "C3{fault}"
+    comparison: "O2{fault}"
+
+  - id: H10
+    question: Does fault class {fault} reduce claim-level faithfulness of the rationale?
+    rq: RQ1
+    kind: faith_diff
+    baseline: C1
+    comparison: "C2{fault}"
+    expect: negative
+    per_fault: true
+    holm: true
+
+  - id: H11
+    question: Is the LLM faithfulness judge valid against human labels?
+    rq: Validity
+    kind: kappa
+    min_kappa: 0.60
+
+  - id: H12
+    question: Does the composition effect hold for a second backbone (Gemma 3 4B)?
+    rq: Robustness
+    kind: sign_agreement
+    reference: [C0, C1]
+    replicate: [G0, G1]
+    metric: pr_auc
+
+  - id: H13
+    question: Does linear-pipeline detection degrade over time on Elliptic (steps 43-49 vs 35-42)?
+    rq: Drift
+    kind: window_diff
+    datasets: [elliptic]
+    condition: C1
+    metric: f1
+    early: [35, 42]
+    late: [43, 49]
+    expect: negative
+
+  - id: H14
+    question: Are the RQ1, RQ2 and topology verdicts consistent across datasets?
+    rq: Generalisation
+    kind: consistency
+    of: [H2, H4, H7]

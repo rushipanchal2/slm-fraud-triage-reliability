@@ -1,0 +1,66 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{Decision map: design with the lowest expected cost J = EC(p) + λ·latency per fault probability p and latency value λ (false-alarm units per second); 'tie' = bootstrap CI of $\Delta$J includes 0. Designs ieee: C1, C3, O, elliptic: C1, C3, O; ieee π = 0.035 (planned value (STRENGTHENING\_PLAN §4); test-split prevalence not recorded); elliptic π = 0.020 (planned value (STRENGTHENING\_PLAN §4); test-split prevalence not recorded); equal fault mix; pre-registered 5 Oct. `final`-only map (harness designs not available yet).}
+\label{tab:t16}
+\begin{tabular}{lllllllllll}
+\hline
+dataset & rho & p & λ=0 & λ=0.0005 & λ=0.001 & λ=0.002 & λ=0.005 & λ=0.01 & λ=0.02 & λ=0.05 \\
+\hline
+elliptic & 5.000 & 0.000 & tie C3/O & tie C3/O & tie C3/O & tie C3/C1 & tie C3/C1 & tie C3/C1 & C3 & C3 \\
+elliptic & 5.000 & 0.010 & tie C3/O & tie C3/O & tie C3/O & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & C3 \\
+elliptic & 5.000 & 0.020 & tie C3/O & tie C3/O & tie C3/O & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & C3 \\
+elliptic & 5.000 & 0.050 & tie C3/O & tie C3/O & tie C3/O & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 \\
+elliptic & 5.000 & 0.100 & tie C3/O & tie C3/O & tie C3/O & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 \\
+elliptic & 5.000 & 0.200 & tie C3/O & tie C3/O & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C1/C3 & C1 \\
+elliptic & 5.000 & 0.300 & tie C3/O & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C1/C3 & tie C1/C3 & C1 & C1 \\
+elliptic & 5.000 & 0.400 & tie O/C1 & tie C1/C3 & tie C1/C3 & tie C1/C3 & tie C1/C3 & C1 & C1 & C1 \\
+elliptic & 5.000 & 0.500 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & C1 & C1 & C1 & C1 \\
+elliptic & 20.000 & 0.000 & tie C3/O & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & C3 \\
+elliptic & 20.000 & 0.010 & tie C3/O & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & C3 \\
+elliptic & 20.000 & 0.020 & tie C3/O & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 \\
+elliptic & 20.000 & 0.050 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 \\
+elliptic & 20.000 & 0.100 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 \\
+elliptic & 20.000 & 0.200 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C1/C3 & C1 \\
+elliptic & 20.000 & 0.300 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C1/C3 & tie C1/C3 & C1 & C1 \\
+elliptic & 20.000 & 0.400 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C1/C3 & tie C1/C3 & tie C1/C3 & C1 & C1 \\
+elliptic & 20.000 & 0.500 & tie C3/C1 & tie C1/C3 & tie C1/C3 & tie C1/C3 & tie C1/C3 & C1 & C1 & C1 \\
+elliptic & 50.000 & 0.000 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 \\
+elliptic & 50.000 & 0.010 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 \\
+elliptic & 50.000 & 0.020 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 \\
+elliptic & 50.000 & 0.050 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 \\
+elliptic & 50.000 & 0.100 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C1/C3 \\
+elliptic & 50.000 & 0.200 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C1/C3 & tie C1/C3 & C1 \\
+elliptic & 50.000 & 0.300 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C1/C3 & tie C1/C3 & C1 \\
+elliptic & 50.000 & 0.400 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C1/C3 & C1 & C1 \\
+elliptic & 50.000 & 0.500 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C3/C1 & tie C1/C3 & tie C1/C3 & C1 & C1 \\
+ieee & 5.000 & 0.000 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & tie C1/O & C1 & C1 & C1 \\
+ieee & 5.000 & 0.010 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & tie C1/O & C1 & C1 & C1 \\
+ieee & 5.000 & 0.020 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & tie C1/O & C1 & C1 & C1 \\
+ieee & 5.000 & 0.050 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & tie C1/O & C1 & C1 & C1 \\
+ieee & 5.000 & 0.100 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & C1 & C1 & C1 & C1 \\
+ieee & 5.000 & 0.200 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & C1 & C1 & C1 & C1 \\
+ieee & 5.000 & 0.300 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & C1 & C1 & C1 & C1 \\
+ieee & 5.000 & 0.400 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & C1 & C1 & C1 & C1 \\
+ieee & 5.000 & 0.500 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & C1 & C1 & C1 & C1 \\
+ieee & 20.000 & 0.000 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & tie C1/C3 & tie C1/C3 & tie C1/C3 & C1 \\
+ieee & 20.000 & 0.010 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & tie C1/C3 & tie C1/C3 & tie C1/C3 & C1 \\
+ieee & 20.000 & 0.020 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & tie C1/C3 & tie C1/C3 & C1 & C1 \\
+ieee & 20.000 & 0.050 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & tie C1/C3 & tie C1/C3 & C1 & C1 \\
+ieee & 20.000 & 0.100 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & tie C1/C3 & C1 & C1 & C1 \\
+ieee & 20.000 & 0.200 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & tie C1/C3 & C1 & C1 & C1 \\
+ieee & 20.000 & 0.300 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & C1 & C1 & C1 & C1 \\
+ieee & 20.000 & 0.400 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & C1 & C1 & C1 & C1 \\
+ieee & 20.000 & 0.500 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & C1 & C1 & C1 & C1 \\
+ieee & 50.000 & 0.000 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & tie C1/C3 & tie C1/C3 & tie C1/C3 & tie C1/C3 \\
+ieee & 50.000 & 0.010 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & tie C1/C3 & tie C1/C3 & tie C1/C3 & tie C1/C3 \\
+ieee & 50.000 & 0.020 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & tie C1/C3 & tie C1/C3 & tie C1/C3 & tie C1/C3 \\
+ieee & 50.000 & 0.050 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & tie C1/C3 & tie C1/C3 & tie C1/C3 & C1 \\
+ieee & 50.000 & 0.100 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & tie C1/C3 & tie C1/C3 & tie C1/C3 & C1 \\
+ieee & 50.000 & 0.200 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & tie C1/C3 & tie C1/C3 & C1 & C1 \\
+ieee & 50.000 & 0.300 & tie C1/O & tie C1/O & tie C1/O & tie C1/O & tie C1/C3 & C1 & C1 & C1 \\
+ieee & 50.000 & 0.400 & tie C1/O & tie C1/O & tie C1/O & tie C1/C3 & tie C1/C3 & C1 & C1 & C1 \\
+ieee & 50.000 & 0.500 & tie C1/O & tie C1/C3 & tie C1/C3 & tie C1/C3 & C1 & C1 & C1 & C1 \\
+\hline
+\end{tabular}
+\end{table}

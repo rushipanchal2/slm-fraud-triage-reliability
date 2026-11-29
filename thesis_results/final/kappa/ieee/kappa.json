@@ -1,0 +1,7 @@
+{
+  "n": 50,
+  "kappa": 0.09551374819102743,
+  "cut": 0.8,
+  "human_faithful_rate": 0.28,
+  "judge_faithful_rate": 0.62
+}

@@ -1,0 +1,20 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{Design scorecard (95\% CIs in scorecard.csv; composite = sensitivity only).}
+\label{tab:t7}
+\begin{tabular}{llllllllll}
+\hline
+dataset & design & detection & robustness & recovery & faithfulness & latency\_s & calls\_per\_case & pareto\_front & composite\_sensitivity \\
+\hline
+ieee & Single & 0.771 & -- & -- & 0.914 & 2.246 & 1.001 & yes & 100.000 \\
+ieee & Linear & 0.725 & 1.006 & -- & 0.836 & 4.976 & 2.957 & no & 36.000 \\
+ieee & Linear+GNN & 0.725 & 1.005 & -- & 0.833 & 5.235 & 3.402 & no & 32.700 \\
+ieee & Orchestrator & 0.723 & 0.980 & -- & 0.841 & 6.534 & 4.402 & no & 2.500 \\
+elliptic & Single & 0.547 & -- & -- & 0.864 & 2.264 & 1.004 & yes & 66.700 \\
+elliptic & Linear & 0.628 & 0.916 & -- & 0.781 & 5.467 & 2.947 & yes & 41.500 \\
+elliptic & Linear+GNN & 0.628 & 0.961 & 0.372 & 0.782 & 5.663 & 3.385 & yes & 67.700 \\
+elliptic & Orchestrator & 0.637 & 0.902 & -0.362 & 0.763 & 7.121 & 4.298 & yes & 20.000 \\
+\hline
+\end{tabular}
+\end{table}

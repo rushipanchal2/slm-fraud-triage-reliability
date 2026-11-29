@@ -1,0 +1,19 @@
+{
+  "detector_ambiguous_v1.txt": "8dc9f779a8083e28595e3c50fb45c2badcb6ca05aef9354cd1695602fe805da2",
+  "detector_ambiguous_v2.txt": "1f61edc5566a487d9af7cdccfdd151f6ee905fc0ba253d45ebd8cef1bec8e994",
+  "detector_v1.txt": "a230bbad5b5ab528d9346f2d7db91d06970610d8f02694c3aedbb1fd71475caa",
+  "detector_v2.txt": "8e62cbdee42ce2aeaa05d7a0d21bd538166dc1069ac8e14f5a1e6095b087a8f9",
+  "header_paysim_v2.txt": "0bd959c4ee202caccd8b9b2c334f019297f4c49d248e348fe8624a97bbe23866",
+  "hub_v2.txt": "0ad036be87fd56103e0af74cba215a941f69917e026ecd5829ecd492aa67dc91",
+  "justifier_ambiguous_v1.txt": "6e2ced112a2b02018037bffecf3497b845c7f052e26f6c5b273b4c50aaec4e7e",
+  "justifier_ambiguous_v2.txt": "582a5e02c11724fee8d194404a5eb5cf21758b0bd42cad1315521405de1ceb64",
+  "justifier_v1.txt": "3a4c5c289192823b1df7ea7e3408bb658a366f7755805924bf053b87655299fa",
+  "justifier_v2.txt": "36a7fd5ff674d3b994ac6f1a8e94bd82b2b5ddfbd6833ffef9d95aeaf5b31e85",
+  "review_v1.txt": "02827c996a50321c71fb733daca46e7e46e195d0d719b2d521748c79b78bc589",
+  "risk_ambiguous_v1.txt": "e57ec1aa8eaaaec291666c2ef572d84fd2d93364c261338b27e39a817f8f0b16",
+  "risk_ambiguous_v2.txt": "9fafa0db70c8c98d7ed08d0fdc98d45ba750dc6dd9d2bde192d557af3814a0e9",
+  "risk_v1.txt": "2e726ac7c06bb7f9c729baad37ccc6abb195e9757d07761da680ab0a80be3667",
+  "risk_v2.txt": "3216feb7d04b51429e7315556325c60426e13570d5a69567f1eb18f983eb361a",
+  "single_v1.txt": "1358de1f5825eaaca9cca9d499dfccc4991f67e55d5dd05a58c47dd6a7e8f1f8",
+  "single_v2.txt": "35f9d2ece10a9bfab309b506e83befa67329387ed0ad368340f5e3476a77d3d7"
+}

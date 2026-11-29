@@ -1,0 +1,33 @@
+# Theme for the UI (streamlit run ui/app.py). Switch light/dark in the app's ⋮ → Settings.
+[theme]
+primaryColor = "#14B8A6"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+codeFont = "monospace"
+baseRadius = "0.75rem"
+showSidebarBorder = true
+
+[theme.light]
+primaryColor = "#0F766E"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F1F5F9"
+textColor = "#14213D"
+
+[theme.dark]
+primaryColor = "#2DD4BF"
+backgroundColor = "#0B1220"
+secondaryBackgroundColor = "#111A2E"
+textColor = "#E2E8F0"
+
+[server]
+headless = true
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[global]
+developmentMode = false

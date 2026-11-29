@@ -1,0 +1,36 @@
+\begin{table}[ht]
+\centering
+\small
+\caption{LightGBM - LLM on shared cases (paired cluster bootstrap 95\% CI; LLM seeds averaged per case).}
+\label{tab:t10b}
+\begin{tabular}{lllllllll}
+\hline
+dataset & LightGBM & vs & metric & $\Delta$ (LightGBM - LLM) & ci\_low & ci\_high & n\_cases & CI excludes 0 \\
+\hline
+ieee & all & C0 & pr\_auc & 0.124 & 0.090 & 0.161 & 600 & yes \\
+ieee & all & C0 & f1 & 0.093 & 0.059 & 0.129 & 600 & yes \\
+ieee & all & C1 & pr\_auc & 0.159 & 0.114 & 0.208 & 600 & yes \\
+ieee & all & C1 & f1 & 0.099 & 0.065 & 0.136 & 600 & yes \\
+ieee & all & O1 & pr\_auc & 0.174 & 0.094 & 0.258 & 200 & yes \\
+ieee & all & O1 & f1 & 0.096 & 0.034 & 0.161 & 200 & yes \\
+ieee & topk & C0 & pr\_auc & 0.099 & 0.066 & 0.134 & 600 & yes \\
+ieee & topk & C0 & f1 & 0.051 & 0.019 & 0.083 & 600 & yes \\
+ieee & topk & C1 & pr\_auc & 0.134 & 0.089 & 0.181 & 600 & yes \\
+ieee & topk & C1 & f1 & 0.058 & 0.025 & 0.089 & 600 & yes \\
+ieee & topk & O1 & pr\_auc & 0.138 & 0.056 & 0.221 & 200 & yes \\
+ieee & topk & O1 & f1 & 0.034 & -0.023 & 0.094 & 200 & no \\
+elliptic & all & C0 & pr\_auc & 0.381 & 0.339 & 0.420 & 600 & yes \\
+elliptic & all & C0 & f1 & 0.144 & 0.099 & 0.188 & 600 & yes \\
+elliptic & all & C1 & pr\_auc & 0.244 & 0.200 & 0.287 & 600 & yes \\
+elliptic & all & C1 & f1 & 0.120 & 0.082 & 0.158 & 600 & yes \\
+elliptic & all & O1 & pr\_auc & 0.254 & 0.176 & 0.327 & 200 & yes \\
+elliptic & all & O1 & f1 & 0.078 & 0.013 & 0.143 & 200 & yes \\
+elliptic & topk & C0 & pr\_auc & 0.389 & 0.346 & 0.428 & 600 & yes \\
+elliptic & topk & C0 & f1 & 0.157 & 0.113 & 0.201 & 600 & yes \\
+elliptic & topk & C1 & pr\_auc & 0.252 & 0.207 & 0.296 & 600 & yes \\
+elliptic & topk & C1 & f1 & 0.133 & 0.095 & 0.171 & 600 & yes \\
+elliptic & topk & O1 & pr\_auc & 0.263 & 0.184 & 0.339 & 200 & yes \\
+elliptic & topk & O1 & f1 & 0.093 & 0.026 & 0.160 & 200 & yes \\
+\hline
+\end{tabular}
+\end{table}
