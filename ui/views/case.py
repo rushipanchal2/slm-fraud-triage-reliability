@@ -12,7 +12,7 @@ if df is None:
     st.stop()
 if not src.results:
     st.info("This source only has summaries. Turn-by-turn logs need the raw rows (Smoke, a simulation, or "
-            "Final after downloading on **Live run**).")
+            "Final with the raw rows in `results_final/`).")
     st.stop()
 
 ds = st.selectbox("Dataset", sorted(df.dataset.unique()))

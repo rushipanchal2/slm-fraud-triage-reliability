@@ -15,7 +15,7 @@ This runs every stage on a deterministic **mock model** with tiny synthetic data
 ```bash
 bash scripts/run_ui.sh
 ```
-Opens http://localhost:8501. *Fault lab* runs the mock pipeline; press **Prepare sandbox** the first time. *What did we find?* shows the frozen final results.
+Opens http://localhost:8501. *Fault lab* runs the mock pipeline; press **Prepare sandbox** the first time. *What did we find?* shows the frozen final results. Full page guide: [`UI_GUIDE.md`](UI_GUIDE.md).
 
 ## 3. Real run (T4 GPU or better)
 1. `pip install -r requirements.txt`; install Ollama.

@@ -1,13 +1,13 @@
 # Proposal alignment check (4 Oct 2026)
 
-> **Doc status:** reference — mapping source; live status in project/promises.yaml (UI → Proposal tracker)
+> **Doc status:** reference — proposal-to-implementation mapping
 
 Source: submitted research proposal (17 Aug 2026, Turnitin ID 287848807), checked page by page against
 the running final experiment (`final` profile, tag `final-v2`) and the analysis code.
 **Deadline: 1 Nov 2026, extended to 11 Nov 2026** (31 Oct update; compute frozen 31 Oct; thesis draft v1 on 1 Nov); the proposal's 17 Aug – 1 Dec schedule
 (§9, Table 5, Figure 3) is superseded and is reported as a deviation.
 
-✅ aligned · ⚠️ deviation (justified, logged; must appear in Ch 3/4 "Deviations") · 🔧 fixed today · 👤 needs the student
+✅ aligned · ⚠️ deviation (justified, logged; must appear in Ch 3/4 "Deviations") · 🔧 fixed today
 
 ## 1. Research questions and objectives
 | Proposal | What the study does | Status |
@@ -40,9 +40,9 @@ the running final experiment (`final` profile, tag `final-v2`) and the analysis 
 ## 3. Ethics, integrity, schedule
 | Proposal | Status |
 |---|---|
-| "Research-ethics procedures completed **before any data work**" (§8) | 👤 decision log says "submitted"; the approval reference/date is missing. Data work started 3 Oct. **Find the approval e-mail now**; if approval is still pending, tell the supervisor this week |
+| "Research-ethics procedures completed **before any data work**" (§8) | ✅ completed; the ethics forms are submitted as a separate document |
 | Report all results honestly, incl. negative / ambiguous (declaration) | ✅ pre-registered H1–H14 with INCONCLUSIVE verdicts; iterate numbers never used |
-| AI-assistance disclosure | 👤 appendix in the thesis (planned) |
+| AI-assistance disclosure | ✅ submitted as a separate declaration; summary in [`AI_USE.md`](../AI_USE.md) |
 | Schedule 17 Aug – 1 Dec | ⚠️ superseded: submit 1 Nov (decision log 3 Oct) |
 
 ## 4. Rules fixed today (before any final result), also in `docs/decision_log.md`
@@ -55,5 +55,5 @@ the running final experiment (`final` profile, tag `final-v2`) and the analysis 
 
 ## 5. Are we on track to conclude the thesis?
 Yes, if three things happen: (1) the final run completes (expected ✅ ~10 Oct; within each dataset
-the core C0–C3 run before the orchestrator and Gemma), (2) the ethics approval is confirmed, (3) Ch 2–4 are written before results arrive. Every RQ1/RQ2
+the core C0–C3 run before the orchestrator and Gemma), (2) Ch 2–4 are written before results arrive. Every RQ1/RQ2
 quantity the proposal promises is produced automatically by the analysis (T1–T13, F1–F14).

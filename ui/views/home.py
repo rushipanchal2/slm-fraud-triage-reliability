@@ -17,7 +17,7 @@ f = data.read_findings(src) if src else None
 st.subheader("What we found")
 if not f:
     st.info("No analysed results for this source yet. Pick **Smoke** in the sidebar to see how the answers will "
-            "look, or check **Live run** for progress of the real experiment.")
+            "look, or **Final (thesis)** for the frozen results.")
 else:
     ans = answers(f)
     cols = st.columns(2)
@@ -52,5 +52,5 @@ for col, k in zip(fc, "abcd"):
     col.html(f'<div class="card" style="--accent:{COLOURS[k]}"><h4>Fault {k}</h4>{c["faults"][k]}</div>')
 
 st.divider()
-st.markdown("**Take the tour:** ① Learn the words → ② Live run → ③ Follow one transaction → "
-            "④ Fault lab → ⑤ What did we find? → ⑥ Compare")
+st.markdown("**Take the tour:** ① Learn the words → ② Follow one transaction → "
+            "③ Fault lab → ④ What did we find? → ⑤ Compare")

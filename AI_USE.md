@@ -1,6 +1,6 @@
 # Use of AI assistance
 
-This note accompanies Section 4.11 of the thesis and the signed LJMU declaration on the use of AI.
+This note accompanies the signed LJMU declaration on the use of AI, which is submitted as a separate document.
 
 - **Code:** an AI coding assistant (Claude Code) helped to draft and refine components, including the pipelines, fault harness, hardening layer, compute orchestration, tests and analysis scripts. Commits in the private development repository made with the assistant carry a co-author line.
 - **Text:** AI assistance with thesis drafting is recorded in `docs/decision_log.md` (entry of 1 November 2026).

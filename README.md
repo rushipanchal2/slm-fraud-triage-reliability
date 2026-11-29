@@ -26,6 +26,7 @@ The language-model pipelines are far weaker detectors than LightGBM on the same 
 | Pre-registered hypotheses | [`configs/hypotheses.yaml`](configs/hypotheses.yaml) |
 | Decisions and deviations | [`docs/decision_log.md`](docs/decision_log.md) |
 | How to run | [`docs/RUNBOOK.md`](docs/RUNBOOK.md) |
+| Demo app: install, pages, reproduce | [`docs/UI_GUIDE.md`](docs/UI_GUIDE.md) |
 | Where this copy comes from | [`PROVENANCE.md`](PROVENANCE.md) |
 | Use of AI assistance | [`AI_USE.md`](AI_USE.md) |
 
@@ -37,6 +38,7 @@ pip install -r requirements-ci.txt
 bash scripts/smoke_test.sh      # every stage on a mock model + tests
 bash scripts/run_ui.sh          # demonstration app at http://localhost:8501
 ```
+A page-by-page guide to the app, with screenshots, is in [`docs/UI_GUIDE.md`](docs/UI_GUIDE.md).
 
 ## Code map
 | Path | Purpose |
