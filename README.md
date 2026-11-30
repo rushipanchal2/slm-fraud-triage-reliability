@@ -27,8 +27,6 @@ The language-model pipelines are far weaker detectors than LightGBM on the same 
 | Decisions and deviations | [`docs/decision_log.md`](docs/decision_log.md) |
 | How to run | [`docs/RUNBOOK.md`](docs/RUNBOOK.md) |
 | Demo app: install, pages, reproduce | [`docs/UI_GUIDE.md`](docs/UI_GUIDE.md) |
-| Where this copy comes from | [`PROVENANCE.md`](PROVENANCE.md) |
-| Use of AI assistance | [`AI_USE.md`](AI_USE.md) |
 
 ## Quick start
 ```bash
