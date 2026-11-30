@@ -1,4 +1,4 @@
-"""LightGBM scored on the EXACT case IDs the LLM pipelines saw (supervisor review, 4 Oct).
+"""LightGBM scored on the EXACT case IDs the LLM pipelines saw (pre-registered 4 Oct).
 
 Pre-registered in docs/decision_log.md (4 Oct 2026). Reads only: the cleaned data
 (`src.data.clean_*`) and the case sets in <cases-dir>/<ds>_{clean,val}.jsonl, joined by
@@ -85,7 +85,7 @@ def fit_elliptic(df: pd.DataFrame, feats: List[str] | None, exclude: set):
 
 
 def fit_paysim(df: pd.DataFrame, feats: List[str] | None, exclude: set):
-    """clean_paysim.fit_reference_model, refit without the excluded row_ids (ds3, A28)."""
+    """clean_paysim.fit_reference_model, refit without the excluded row_ids (ds3)."""
     import lightgbm as lgb
     from src.data.clean_paysim import FEATURES
     X = df[feats or FEATURES].copy()

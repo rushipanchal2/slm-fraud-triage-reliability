@@ -55,13 +55,13 @@ def conditions(ds: str, mock: bool = False):
 
 
 def ds3_conditions(ds: str, mock: bool = False):
-    """Profile `ds3` (PaySim, A25): the core matrix only -- C0, C1, C2a-d, C3a-d (+ val runs),
+    """Profile `ds3` (PaySim; not run): the core matrix only -- C0, C1, C2a-d, C3a-d (+ val runs),
     no orchestrator and no Gemma; same seeds and fault rate as `final`."""
     return [(n, kw) for n, kw in conditions(ds, mock) if n[0] == "c"]
 
 
 def harness_conditions(ds: str, mock: bool = False):
-    """Profile `harness` (decision log 5 Oct, A25): same fault-matrix cases and fault seeds as
+    """Profile `harness` (decision log 5 Oct; not run): same fault-matrix cases and fault seeds as
     C2/C3. Written to configs/harness/<ds>/ so the `final` audit and dashboard never see them."""
     test, val = (f"data/cases/{ds}_{s}.jsonl" for s in ("test", "val"))
     s3 = SEEDS2 if mock else SEEDS3

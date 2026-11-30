@@ -181,28 +181,6 @@ def test_final_profile_blocked_without_passing_audit(tmp_path):
     assert res["status"] == "ok" and res["banner"].startswith("INTERIM")
 
 
-def test_scheduler_hook_runs_interim_analysis_into_its_own_folder(tmp_path, monkeypatch):
-    pytest.importorskip("matplotlib")
-    import sys, types
-    sys.path.insert(0, str(ROOT / "scripts"))
-    import orchestrate
-    _write_results(tmp_path / "results_final")
-    fake = types.ModuleType("huggingface_hub")
-    fake.snapshot_download = lambda *a, **k: str(tmp_path)
-    monkeypatch.setitem(sys.modules, "huggingface_hub", fake)
-    monkeypatch.setenv("HF_RESULTS_REPO", "u/r")
-    monkeypatch.setenv("HF_TOKEN", "x")
-    monkeypatch.setattr(orchestrate, "ROOT", tmp_path)
-
-    class S:
-        results_dir = staticmethod(lambda p: "results_final")
-    line = orchestrate.run_analysis(S, "final", ["mock"], interim=True)
-    assert "INTERIM" in line and "analysis_interim/FINDINGS.md" in line
-    out = tmp_path / "thesis_results" / "final" / "analysis_interim"
-    assert (out / "findings.json").exists() and "INTERIM" in (out / "FINDINGS.md").read_text()
-
-
-# ------------------------------------------------------------------ interim plumbing check (A26, 5 Oct)
 def test_incomplete_condition_is_dropped_not_analysed(tmp_path, monkeypatch):
     """A condition still running (O2b at 23/200 in the 5 Oct interim) must not yield a verdict."""
     from src.analysis import load

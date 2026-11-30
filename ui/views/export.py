@@ -5,7 +5,7 @@ import streamlit as st
 
 from ui import common, data
 
-common.header("📤 Export", "A self-contained snapshot to send to your supervisor, and figures for slides.")
+common.header("📤 Export", "A self-contained snapshot of the results, and figures.")
 src = common.source()
 if not src:
     st.info("No data yet.")
@@ -49,7 +49,7 @@ if st.button("Build snapshot", type="primary"):
     st.success("Ready. Open it in a browser and use Print → Save as PDF for a PDF.")
 
 st.divider()
-st.subheader("📌 Chapter 5 evidence list")
+st.subheader("📌 Evidence list")
 from ui import pins  # noqa: E402
 pl = pins.load()
 if not pl:

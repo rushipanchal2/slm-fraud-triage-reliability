@@ -1,7 +1,7 @@
 """Logging helpers (robustness plan §5): secret masking, UTC timestamps, a JSON-lines event log.
 
   MaskSecrets      logging.Filter: hides the values of known secret env vars and `https://user@` URLs
-  UTCFormatter     ISO-8601 UTC timestamps (Kaggle, GitHub and the laptop disagree on local time)
+  UTCFormatter     ISO-8601 UTC timestamps (GPU host, CI and the laptop disagree on local time)
   event(...)       one JSON line in <results>/events/<shard>.jsonl, e.g. stage_done, case_error
 
 The event file name contains the shard (dataset), so the worker's shard push uploads it with the

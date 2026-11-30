@@ -1,4 +1,4 @@
-"""Supervisor-review analyses (pre-registered 4 Oct): LightGBM same-case baseline (T10), scale-confusion
+"""Review analyses (pre-registered 4 Oct): LightGBM same-case baseline (T10), scale-confusion
 audit (T11), judge overhead (T12), blind κ protocol. Synthetic data with KNOWN answers."""
 import csv
 import json

@@ -1,4 +1,4 @@
-"""Feature context for serialisation v2 (iterate #2, docs/ITERATE_1_REVIEW.md).
+"""Feature context for serialisation v2 (iterate #2).
 
 Iterate #1 showed that raw values of anonymised features carry no usable meaning for a
 language model (ROC-AUC ≈ 0.5). v2 annotates every serialised value with statistics

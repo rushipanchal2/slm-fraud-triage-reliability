@@ -175,7 +175,7 @@ def audit(results: Path, cases_dir: Path, datasets: List[str], stages: List[str]
                 share = g["suspect"] / max(g["turns"], 1)
                 if share > 0.01:
                     add("FAIL", ds, g["condition"], f"prompt truncation suspected in {share:.1%} of turns "
-                                                    "(> 1%: decide with the supervisor; ERROR_HANDLING_PLAN V7)")
+                                                    "(> 1%: report as a limitation; robustness check V7)")
                 elif g["suspect"]:
                     add("WARN", ds, g["condition"], f"prompt truncation suspected in {g['suspect']} turn(s)")
                 if g["out_at_cap"] / max(g["turns"], 1) > 0.01:

@@ -1,6 +1,6 @@
 """Phone notifications through free channels; never raises, never sends data.
 
-Configure any subset with environment variables (or Kaggle/Colab/GitHub secrets):
+Configure any subset with environment variables (or CI secrets):
 
   Telegram (recommended: free, instant)   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
   ntfy app (free push)                    NTFY_TOPIC  [NTFY_SERVER=https://ntfy.sh]

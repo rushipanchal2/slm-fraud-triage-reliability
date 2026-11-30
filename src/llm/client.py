@@ -104,7 +104,7 @@ class LLMClient:
         self._clients: List[Any] = []
         if backend in ("ollama", "vllm", "openai"):
             from openai import OpenAI  # imported lazily so mock mode needs no dep
-            # TOPIC1_OLLAMA_URLS: one server per GPU (Kaggle T4 x2); calls rotate across them
+            # TOPIC1_OLLAMA_URLS: one server per GPU; calls rotate across them
             urls = server_urls(base_url) if backend == "ollama" else [base_url]
             self._clients = [OpenAI(base_url=u, api_key=api_key, timeout=timeout) for u in urls]
             self._client = self._clients[0]

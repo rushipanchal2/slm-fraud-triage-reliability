@@ -1,4 +1,4 @@
-"""Decision map T16 / F15 (pre-registered 5 Oct 2026, docs/decision_log.md, A25).
+"""Decision map T16 / F15 (pre-registered 5 Oct 2026, docs/decision_log.md).
 
 Which design to deploy as a function of the fault probability p, the latency value λ and the cost ratio ρ:
 

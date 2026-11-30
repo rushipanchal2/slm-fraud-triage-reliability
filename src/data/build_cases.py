@@ -178,7 +178,7 @@ def build_elliptic(interim: Path, n_clean: int, n_matrix: int, n_val: int,
 
 def build_paysim(interim: Path, n_clean: int, n_matrix: int, n_val: int,
                  seed: int, serial: str = "v1", fewshot: int = 0) -> Dict[str, List[Dict]]:
-    """Profile `ds3` (A25): the IEEE recipe on PaySim -- balanced test/val samples, context and
+    """Profile `ds3` (not run): the IEEE recipe on PaySim -- balanced test/val samples, context and
     few-shot examples from the training part only."""
     from src.data.clean_paysim import serialise_row
     from src.data.context import fit_context

@@ -1,4 +1,4 @@
-"""Work queue: parallel free workers (Kaggle, Colab, ...) split a profile by dataset.
+"""Work queue: parallel GPU workers split a profile by dataset.
 
 Each dataset is a shard with its own lease (control/<profile>.<ds>.json). A worker claims the
 first shard that is not done and not held by another worker with a fresh heartbeat, runs every

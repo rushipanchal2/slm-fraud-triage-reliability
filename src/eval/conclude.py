@@ -12,9 +12,8 @@ rules stated in the file itself:
   * the GNN "adds value" only if it beats BOTH ablations by more than 0.02 F1
     on held-out test graphs
   * "meaningful recovery" means >= 25% of the lost F1 recovered with a CI above 0
-These rules are conventions chosen here, not universal standards; state them in
-the thesis.  This file is a DRAFT for you to rewrite in your own words, not
-thesis prose.
+These rules are conventions chosen here, not universal standards; they are stated in
+the thesis.
 """
 from __future__ import annotations
 

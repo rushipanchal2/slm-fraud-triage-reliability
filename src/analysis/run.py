@@ -120,7 +120,7 @@ def review_tables(cases, results: Path, datasets: List[str], profile: str, n_boo
                   cases_dir: Optional[Path] = None, baseline: Optional[Path] = None,
                   findings: Optional[List[Dict]] = None, spec: Optional[Dict] = None,
                   dm: Optional[Dict] = None) -> Dict:
-    """Supervisor-review tables, pre-registered 4 Oct (decision log): T10/T10b LightGBM on the same case
+    """Review tables, pre-registered 4 Oct (decision log): T10/T10b LightGBM on the same case
     IDs, T11 scale-confusion audit, T12 judge overhead, T13 RQ1 map vs C0 (proposal wording); secondary
     analyses pre-registered later on 4 Oct: T14 injected-only contrasts, T15 MDE per finding. Each is skipped (with the reason) if its input is
     missing or it fails, so they never block the pre-registered H1-H14 analysis."""

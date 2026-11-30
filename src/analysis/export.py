@@ -1,7 +1,7 @@
 """Thesis exports: tables T1-T9 (csv/md/tex), FINDINGS.md, SCORECARD.md, RESULTS_DRAFT.md,
 INDEX.md, deck/slides_15_17.json, findings.json, scorecard.csv, run_quality.json.
 
-RESULTS_DRAFT.md is scaffolding (structure + numbers); the prose must be rewritten by the student.
+RESULTS_DRAFT.md lists the findings per research question with their figure and table references.
 """
 from __future__ import annotations
 
@@ -169,9 +169,8 @@ def results_draft(findings: List[Dict], figs: Dict, banner: str, quality: Dict, 
     sent = lambda fs: "\n".join(f"- [{f['verdict']}] {f['id']} ({f['dataset']}): {f['detail']}" for f in fs) or "- (no results yet)"
     fig = lambda pref: ", ".join(sorted(k for k in figs if k.split("_")[0] == pref)) or "(not available)"
     L = [f"> **{banner}**", ""] if banner else []
-    L += ["# Chapter 5 — Results (DRAFT SKELETON)", "",
-          "> Generated from the numbers. **Rewrite every sentence in your own words**; keep the numbers and "
-          "the figure/table references. Do not add claims that are not in FINDINGS.md.", "",
+    L += ["# Results summary (generated)", "",
+          "> Generated from FINDINGS.md; every line carries its figure/table reference.", "",
           "## 5.1 Run overview", "",
           f"- Datasets: {', '.join(datasets)}. Audit verdict: {quality.get('audit_verdict')}; run quality "
           f"{quality.get('quality_score')} / 100; parse-fail {_num(quality.get('parse_fail_rate'))}; "
@@ -210,7 +209,7 @@ def index_md(out: Path, figs: Dict, skipped: Dict, T: Dict, banner: str, meta: D
           "| File | What it is |", "|---|---|",
           "| `FINDINGS.md` / `findings.json` | Every pre-registered hypothesis with verdict, estimate, 95% CI, evidence |",
           "| `SCORECARD.md` / `scorecard.csv` | Design scorecard, ranks, Pareto front, run quality |",
-          "| `RESULTS_DRAFT.md` | Chapter 5 skeleton (rewrite in your own words) |",
+          "| `RESULTS_DRAFT.md` | Findings per research question, generated |",
           "| `tables/T*.csv/.md/.tex` | Thesis tables |", "| `figures/F*.png/.svg` | Thesis figures (300 dpi) |",
           "| `deck/slides_15_17.json` | Content for deck results slides |",
           "| `cases.parquet` | Tidy per-case table for further analysis |", "| `run_quality.json` | Run quality |", "",

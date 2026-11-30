@@ -1,14 +1,14 @@
 """Resumable, concurrent, monitored experiment runner (handbook Step 8).
 
 Reads one YAML config, loops over (seed, case), writes ONE JSON line per case
-immediately (fsync), and skips case_ids already present -- so a killed Colab
+immediately (fsync), and skips case_ids already present -- so a killed
 session resumes instead of restarting.
 
 Concurrency: --workers N keeps N cases in flight so a batching server (Ollama
 with OLLAMA_NUM_PARALLEL, or vLLM) is actually batched.  Every case is
 independent and fully seeded, so results do not depend on N.  Latency measured
 under concurrency includes queueing; the reported latency comes from
-colab/07_latency_bench.py (sequential, warm-up excluded).
+scripts/latency_bench.py (sequential, warm-up excluded).
 
 Examples
 --------
@@ -258,7 +258,7 @@ def main(argv: Optional[List[str]] = None) -> dict:
         mon.log.warning("model digest placeholder in models.yaml; live digest recorded as "
                         f"'{meta['model_digest_live'] or 'UNKNOWN'}'")
 
-    # graceful stop for time-boxed workers (Kaggle 12 h sessions): unfinished cases
+    # graceful stop for time-boxed GPU sessions: unfinished cases
     # are simply not written, and the next session resumes them
     deadline = float(os.environ.get("TOPIC1_DEADLINE", "0") or 0)
     deadline_hit = False

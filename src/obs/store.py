@@ -1,4 +1,4 @@
-"""Shared results store that connects the free workers (Colab, Kaggle, AWS).
+"""Shared results store that connects the free workers (GPU sessions).
 
 A PRIVATE Hugging Face dataset repo (free) holds, per profile:
   <results_dir>/...                 the results folder, exactly as written locally
@@ -6,7 +6,7 @@ A PRIVATE Hugging Face dataset repo (free) holds, per profile:
 
 Every worker does: pull -> acquire lease -> run (pushing every ~20 min, renewing the
 lease) -> push -> release.  Because the runner resumes by case_id, a run that dies
-on Kaggle continues on Colab or AWS from the last pushed case.
+in one session continues in another from the last pushed case.
 
   HF_TOKEN          write token (huggingface.co -> Settings -> Access Tokens)
   HF_RESULTS_REPO   e.g. <your-hf-user>/topic1-results  (created private if missing)

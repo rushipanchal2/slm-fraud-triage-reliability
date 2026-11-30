@@ -1,4 +1,4 @@
-"""Profile `harness` (decision log 5 Oct, A25): hub-and-spoke S, rule guard R, O3 review + GNN."""
+"""Profile `harness` (decision log 5 Oct; not run): hub-and-spoke S, rule guard R, O3 review + GNN."""
 from pathlib import Path
 
 import pytest

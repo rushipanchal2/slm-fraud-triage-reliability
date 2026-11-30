@@ -25,8 +25,6 @@ Opens http://localhost:8501. *Fault lab* runs the mock pipeline; press **Prepare
 
 Every stage resumes where it stopped. One result row is written per case, condition and seed. The final run took 26,800 case executions over several free-GPU sessions.
 
-`kaggle/worker.py` and `scripts/orchestrate.py` are the unattended compute pool described in thesis Section 4.6. They are included for inspection; no scheduled workflow is active here.
-
 ## 4. Recompute tables and figures
 ```bash
 python -m src.analysis.run --profile final --results results_final --out thesis_results/final/analysis

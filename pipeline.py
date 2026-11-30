@@ -1,6 +1,6 @@
 """End-to-end pipeline driver: ingest -> clean -> cases -> runs -> hardening -> evaluation -> conclusions.
 
-One entry point for every stage, used by the Colab scripts (colab/*.py) and by
+One entry point for every stage, used for the real run and by
 scripts/smoke_test.sh.  Stages are idempotent: finished stages are recorded in
 results/pipeline_state.json and skipped unless --force; finished cases inside a
 stage are skipped by the resumable runner.
@@ -279,8 +279,8 @@ def stage_planb(ctx, ds):
         return
     gate_p = ctx.results / "planb_gate.json"
     if not gate_p.exists():
-        raise SystemExit("No results/planb_gate.json. Run colab/10_planb_orchestrator.py, which "
-                         "evaluates the gate first.")
+        raise SystemExit("No results/planb_gate.json. Run scripts/planb_gate.py first."
+                         "")
     gate = json.loads(gate_p.read_text())
     if gate.get("decision") != "green":
         ctx.log.info(f"Plan B gate is {gate.get('decision')}: orchestrator -> future work.")
@@ -317,7 +317,7 @@ def stage_hdata(ctx, ds):
         shutil.copyfile(f, dst / f.name)
     ctx.checkpoint(ds).parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ckpt, ctx.checkpoint(ds))
-    # clean-val thresholds (A25): R from C1val, O3 from O1val, as fixed by the source's report
+    # clean-val thresholds (decision log 5 Oct): R from C1val, O3 from O1val, as fixed by the source's report
     th = json.loads(s_thr.read_text()) if s_thr.exists() else {}
     _put_thresholds(ctx, ds, {mine: {**th[theirs], "source": f"{th[theirs]['source']} ({ctx.a.source})"}
                               for mine, theirs in (("linear_guard", "linear"),
@@ -336,7 +336,7 @@ def _put_thresholds(ctx, ds, entries: dict) -> None:
 def stage_star(ctx, ds):
     for n in ("s1val", "s1", *[f"s2{f}" for f in FAULTS]):
         ctx.run(ds, n)
-    from src.eval.metrics import tune_threshold      # S threshold from S1val (A25), the report's rule
+    from src.eval.metrics import tune_threshold      # S threshold from S1val (decision log 5 Oct), the report's rule
     rows = [json.loads(l) for f in (ctx.results / "S1val" / ds).glob("seed*.jsonl") for l in f.open() if l.strip()]
     if rows:
         _put_thresholds(ctx, ds, {"star": {"threshold": tune_threshold([r["label"] for r in rows],

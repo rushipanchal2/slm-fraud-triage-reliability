@@ -1,6 +1,6 @@
 """PaySim cleaning, time-ordered split, LightGBM reference and serialisation (profile `ds3`).
 
-Pre-registered in docs/decision_log.md (A25, 5 Oct 2026): PaySim (Lopez-Rojas, Elmir & Axelsson 2016;
+Pre-registered in docs/decision_log.md (5 Oct 2026; not run): PaySim (Lopez-Rojas, Elmir & Axelsson 2016;
 Kaggle `ealaxi/paysim1`, CC BY-SA 4.0). Types TRANSFER and CASH_OUT only (the only types with fraud);
 time-ordered by `step`, 64 / 16 / 20 by row order (as IEEE); k = 6 features = every usable one
 (LightGBM gain only orders them); nameOrig/nameDest (IDs), step (split key) and isFlaggedFraud (the
@@ -85,7 +85,7 @@ def fit_reference_model(df: pd.DataFrame, seed: int = 42) -> Tuple[List[str], fl
 
 
 def header() -> str:
-    """Case-text header: a prompt-locked file (the only new text ds3 adds; A25)."""
+    """Case-text header: a prompt-locked file (the only new text ds3 adds)."""
     return HEADER_FILE.read_text(encoding="utf-8").strip()
 
 

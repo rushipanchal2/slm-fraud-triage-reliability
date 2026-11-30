@@ -1,4 +1,4 @@
-"""E9: pin hypotheses, cases and charts as evidence for Chapter 5; export them as a Markdown list.
+"""E9: pin hypotheses, cases and charts as an evidence list; export them as a Markdown list.
 
 Pins live in results_ui/pins.json (local, git-ignored). Exported numbers come from findings.json only.
 """
@@ -55,7 +55,7 @@ def button(kind: str, key: str, payload: Dict, label: str = "Pin to Ch 5") -> No
 
 def markdown(pins: List[Dict], findings: Dict | None) -> str:
     fmap = {f["id"] + "|" + f["dataset"]: f for f in (findings or {}).get("findings", [])}
-    out = ["# Chapter 5 evidence list", "",
+    out = ["# Evidence list", "",
            f"_Collected in the experiment UI; exported {dt.date.today()}. Numbers quoted from findings.json._", ""]
     if any(p.get("source") != "Final (thesis)" for p in pins):
         out += ["> ⚠ Some pins come from non-final data (smoke / interim / simulation): NOT THESIS RESULTS.", ""]

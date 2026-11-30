@@ -1,4 +1,4 @@
-"""Regression tests: one per defect found in the 3 Oct 2026 audit (docs/IMPLEMENTATION_AUDIT.md).
+"""Regression tests: one per defect found in the 3 Oct 2026 audit.
 
 Each test failed on the pre-v5 code.  If one fails again, a reported number is at risk.
 """

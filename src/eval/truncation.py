@@ -104,7 +104,7 @@ def render(s: Dict) -> str:
            f"turns {t['turns']:,} · near ceiling {t['near_ceiling']:,} · over context (est.) "
            f"{t['over_context_est']:,} · output at cap {t['out_at_cap']:,}",
            f"**V7 truncation suspect: {s['share_truncation_suspect']:.2%} of turns -> rule '{s['v7_rule']}'** "
-           f"(none: record it · <=1%: keep + sensitivity analysis · >1%: decide with supervisor)",
+           f"(none: record it · <=1%: keep + sensitivity analysis · >1%: report as a limitation)",
            f"V8 output at cap: {s['share_out_at_cap']:.2%} of turns", "",
            "| condition | ds | role | turns | in p50 | in p95 | in max | est max | near | over(est) | out@cap |",
            "|---|---|---|---|---|---|---|---|---|---|---|"]

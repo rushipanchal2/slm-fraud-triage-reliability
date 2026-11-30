@@ -1,4 +1,4 @@
-"""Iterate #2 decision: does prompt/serialisation set v2 beat v1? (docs/ITERATE_1_REVIEW.md)
+"""Iterate #2 decision: does prompt/serialisation set v2 beat v1?
 
 Compares the clean VALIDATION runs (C0val, C1val) of two result folders on the same
 validation case ids (paired), so the test set plays no part in choosing the method.

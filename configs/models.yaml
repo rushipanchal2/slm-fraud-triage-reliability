@@ -1,6 +1,6 @@
 # Single source of truth for model identity. Configs reference these blocks via
 # `model_ref`. The runner also asks the Ollama server for the live digest and
-# records it in every meta.json; colab/00_setup.py pastes the digests here.
+# records it in every meta.json.
 # backend: ollama (default, 4-bit GGUF Q4_K_M) | vllm (OpenAI-compatible server).
 # Never mix backends within one comparison.
 primary:

@@ -1,4 +1,4 @@
-"""Plan B (orchestrator) go/no-go gate -- HB v3 §10.3, re-dated for the 1 Nov 2026 deadline.
+"""Plan B (orchestrator) go/no-go gate -- HB v3 §10.3.
 
 All three must be green, otherwise the orchestrator becomes future work:
   1. the fault stage (C2) finished on or before the gate date (default 14 Oct 2026)
@@ -57,7 +57,7 @@ def main() -> None:
     (res / "planb_gate.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=2))
     if decision == "red":
-        print("\nPlan B -> FUTURE WORK. Use the HB v3 §10.5 paragraph (in your own words).")
+        print("\nPlan B -> FUTURE WORK. Report as future work.")
 
 
 if __name__ == "__main__":

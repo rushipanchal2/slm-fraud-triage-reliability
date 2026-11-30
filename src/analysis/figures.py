@@ -1,4 +1,4 @@
-"""Thesis figures F1-F14 (numbering fixed in docs/ANALYSIS_PIPELINE_PLAN.md §5).
+"""Thesis figures F1-F14.
 
 LJMU palette, PNG (300 dpi) + SVG. Per-dataset figures are named F<n>_<dataset>; F1 and F14
 are overall. A figure whose inputs are missing is skipped and listed as skipped (never faked).

@@ -5,6 +5,12 @@ MSc Machine Learning and Artificial Intelligence, Liverpool John Moores Universi
 
 Chains of small language models are often assumed to be a safe way to triage fraud. This study injects four accidental coordination faults into a three-agent pipeline, measures what they cost, and tests whether a graph-based safeguard can repair the damage.
 
+## Approach
+1. **Pipelines.** A single model (C0) and a three-agent chain, Detector → Risk assessor → Justifier (C1), run on Qwen3-4B (4-bit) for balanced IEEE-CIS and Elliptic case sets.
+2. **Faults (C2a–d).** Four seeded coordination faults are injected into the chain: (a) under-specified prompt, (b) lost or garbled message, (c) corrupted risk score, (d) skipped Justifier.
+3. **Hardening (C3a–d).** A GraphSAGE watchdog reads each case's utterance graph, isolates the faulty agent and re-runs it.
+4. **Analysis.** Fourteen hypotheses and their decision rules were fixed before any final result (`configs/hypotheses.yaml`, `docs/decision_log.md`) and evaluated with paired cluster-bootstrap intervals over three seeds.
+
 ## Main results
 | Question | Answer |
 |---|---|
@@ -38,16 +44,24 @@ bash scripts/run_ui.sh          # demonstration app at http://localhost:8501
 ```
 A page-by-page guide to the app, with screenshots, is in [`docs/UI_GUIDE.md`](docs/UI_GUIDE.md).
 
+## How to verify
+| Check | Command |
+|---|---|
+| Frozen results are unchanged | `shasum -a 256 -c thesis_results/SHA256SUMS` |
+| Prompts match the ones used in the run | `python -m src.llm.prompt_lock` |
+| Every stage runs end to end (mock model, no GPU) | `bash scripts/smoke_test.sh` |
+| Inspect results, cases and figures | `bash scripts/run_ui.sh` |
+
 ## Code map
 | Path | Purpose |
 |---|---|
 | `src/agents`, `src/llm` | Agents, JSON contracts, hash-locked prompts, model client |
 | `src/faults` | Seeded MAST fault injection and failure rules |
 | `src/pipelines` | Single, linear and supervised pipelines (LangGraph and plain Python) |
-| `src/hardening`, `src/obs` | Utterance graphs, GraphSAGE/GCN/MLP detectors, logging, work queue |
+| `src/hardening`, `src/obs` | Utterance graphs, GraphSAGE/GCN/MLP detectors, logging |
 | `src/data` | Time splits, serialisation, case sets |
 | `src/eval`, `src/analysis` | Metrics, bootstrap, judge, hypotheses, tables, figures |
-| `configs`, `tests`, `scripts`, `ui`, `kaggle` | Conditions, tests, entry points, demo app, GPU worker |
+| `configs`, `tests`, `scripts`, `ui` | Conditions, tests, entry points, demonstration app |
 
 PaySim and hub-and-spoke code (`configs/paysim`, `configs/harness`) was built but **not run**; no result uses it.
 

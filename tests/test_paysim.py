@@ -1,4 +1,4 @@
-"""Profile `ds3` (PaySim, A25/A28) on a synthetic PaySim-shaped log -- plumbing only, never results."""
+"""Profile `ds3` (PaySim; not run) on a synthetic PaySim-shaped log -- plumbing only, never results."""
 import json
 from pathlib import Path
 
@@ -92,11 +92,3 @@ def test_ds3_configs_are_the_core_matrix_only():
     prof = yaml.safe_load((ROOT / "configs" / "profiles.yaml").read_text())["ds3"]
     assert (prof["n_clean"], prof["n_test"], prof["n_val"]) == (300, 200, 100)
     assert prof["datasets"] == "paysim" and prof["results"] == "results_ds3"
-
-
-def test_kernel_attaches_paysim_only_for_ds3(monkeypatch):
-    import scripts.orchestrate as o
-    monkeypatch.setattr(o, "bundle_slug", lambda: "me/topic1-worker-bundle")
-    monkeypatch.setenv("KAGGLE_USERNAME", "me")
-    src = lambda p: json.loads((o.render_kernel(p, 1.0) / "kernel-metadata.json").read_text())["dataset_sources"]
-    assert "ealaxi/paysim1" in src("ds3") and "ealaxi/paysim1" not in src("final")

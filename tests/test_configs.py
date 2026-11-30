@@ -1,4 +1,4 @@
-"""V4: every generated config and every profile is well-formed, so a typo fails CI, not a Kaggle session."""
+"""V4: every generated config and every profile is well-formed, so a typo fails CI, not a GPU session."""
 from pathlib import Path
 
 import pytest

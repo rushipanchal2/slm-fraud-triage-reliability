@@ -1,4 +1,4 @@
-"""T10: LightGBM on the exact LLM case IDs vs the LLM pipelines (supervisor review, 4 Oct).
+"""T10: LightGBM on the exact LLM case IDs vs the LLM pipelines (pre-registered 4 Oct).
 
 Pre-registered in docs/decision_log.md (2026-10-04): a reference, not a hypothesis. The LightGBM
 scores come from scripts/baseline_same_cases.py (`lgbm_same_cases.csv`). Threshold = the same

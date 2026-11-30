@@ -16,7 +16,7 @@ from src.eval.report import CLEAN_OF, TOPO
 from src.obs.jsonl import read_rows
 
 COND_RE = re.compile(r"^(C[0-3][a-d]?|O[1-3][a-d]?|G[01]|S[12][a-d]?|R[12][a-d]?)(val)?$")
-# harness profile (session B, A22): topology keys in results_harness/tables/<ds>/thresholds.json. Kept here, not in
+# harness profile (supplementary, not run): topology keys in results_harness/tables/<ds>/thresholds.json. Kept here, not in
 # src.eval.report.TOPO, so the `final` report stage and its thresholds.json are untouched.
 HARNESS_TOPO = {"S1": "star", "R1": "linear_guard",
                 **{f"S2{f}": "star" for f in "abcd"}, **{f"R2{f}": "linear_guard" for f in "abcd"},

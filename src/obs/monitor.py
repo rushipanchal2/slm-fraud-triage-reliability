@@ -4,8 +4,8 @@ Every experiment run gets
   results/logs/<condition>_<dataset>.log       human-readable log (also to console)
   results/monitor/<condition>_<dataset>.json   heartbeat, rewritten every N cases
 
-`python colab/monitor.py` renders all heartbeats as one live table, so a long
-Colab sweep can be watched from a second cell without reading log files.
+The monitor renders all heartbeats as one live table, so a long
+sweep can be watched from a second cell without reading log files.
 
 Alert thresholds come from the Handbook v3 gates: parse-fail above 5% fails the
 P3 gate; a rising abstention rate means formatting breakage is masquerading as
@@ -179,7 +179,7 @@ class RunMonitor:
         for key, m in msgs:
             if key not in self.alerts:                     # once per run
                 self.alerts.append(key)
-                self.log.warning(f"QUALITY {m} (informational; see ITERATE_1_REVIEW)")
+                self.log.warning(f"QUALITY {m} (informational)")
                 event(self.out_root, "quality_warning", condition=self.condition,
                       dataset=self.dataset, seed=self.seed, detail=m)
 

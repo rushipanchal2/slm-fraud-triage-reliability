@@ -266,57 +266,6 @@ def _gh_raw(path: str) -> Optional[str]:
     return gh_api(f"repos/{repo}/contents/{path}", raw=True) if repo else None
 
 
-def capacity(files: Dict[str, str]) -> Dict:
-    """Workers + free capacity written by the scheduler (thesis_results/final/capacity.json); {} if absent."""
-    try:
-        return json.loads(files.get("capacity.json") or "{}")
-    except ValueError:
-        return {}
-
-
-def running_guests(files: Dict[str, str]) -> List[str]:
-    """Guest workers the scheduler currently sees holding a work unit."""
-    return [w["worker"] for w in capacity(files).get("workers", [])
-            if w["worker"] != "kaggle" and str(w.get("status", "")).startswith("running")]
-
-
-def parse_dashboard(md: str) -> pd.DataFrame:
-    """Condition x seed progress rows from DASHBOARD.md ("| C0 | 33 | `bar` | 1800/1800 |")."""
-    rows, ds = [], None
-    for line in md.splitlines():
-        if line.startswith("## ") and line[3:].strip().lower() in ("ieee", "elliptic"):
-            ds = line[3:].strip().lower()
-        elif ds and line.startswith("| ") and "/" in line:
-            cells = [c.strip() for c in line.strip("|").split("|")]
-            if len(cells) == 4 and cells[0][:1] in "COG" and "/" in cells[3]:
-                d, t = cells[3].split("/")
-                if d.strip().isdigit() and t.strip().isdigit():
-                    rows.append({"dataset": ds, "condition": cells[0], "seed": cells[1],
-                                 "done": int(d), "total": int(t)})
-    return pd.DataFrame(rows, columns=["dataset", "condition", "seed", "done", "total"])
-
-
-def pct_history() -> pd.DataFrame:
-    """% complete over time, from the scheduler's progress commits ("Progress: final 10.1% complete ...")."""
-    import re
-    repo = gh_repo()
-    body = gh_api(f"repos/{repo}/commits?path=thesis_results/final/HEADLINE.txt&per_page=100") if repo else None
-    try:
-        commits = json.loads(body) if body else []
-    except ValueError:
-        commits = []
-    lines = [f"{c['commit']['committer']['date']}\t{c['commit']['message']}" for c in commits
-             if isinstance(c, dict) and "commit" in c]
-    rows = []
-    for line in lines:
-        at, _, msg = line.partition("\t")
-        m = re.search(r"([\d.]+)% complete \(([\d,]+)/([\d,]+)", msg)
-        if m:
-            rows.append({"at": pd.to_datetime(at, utc=True), "pct": float(m.group(1)),
-                         "done": int(m.group(2).replace(",", "")), "total": int(m.group(3).replace(",", ""))})
-    return pd.DataFrame(rows, columns=["at", "pct", "done", "total"]).sort_values("at")
-
-
 def events(src_results: Optional[Path]) -> pd.DataFrame:
     p = (src_results or MIRROR / "results_final") / "events"
     rows = []

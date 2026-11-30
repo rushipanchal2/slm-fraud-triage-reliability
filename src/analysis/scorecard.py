@@ -1,4 +1,4 @@
-"""Multi-criteria scorecard per pipeline design (docs/ANALYSIS_PIPELINE_PLAN.md §4).
+"""Multi-criteria scorecard per pipeline design.
 
 Designs: Single (C0), Linear (C1 / C2x), Linear+GNN (C1 / C3x), Orchestrator (O1 / O2x).
 Dimensions (95% bootstrap CI over cases): detection (clean PR-AUC), robustness (mean F1 retained

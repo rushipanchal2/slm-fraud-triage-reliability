@@ -2,7 +2,7 @@
 # iteration numbers can never leak into the final, reported results.
 #
 #   smoke    -- mock model, CI + local check (GitHub Actions runs this)
-#   iterate  -- real model on Colab, small n, 1 seed: debug prompts, check the
+#   iterate  -- real model on one GPU, small n, 1 seed: debug prompts, check the
 #               parse-fail gate, measure throughput, sanity-check effect directions.
 #               NEVER reported.
 #   final    -- the thesis run (AWS): full matrix, 3 seeds, pilot-sized n.
@@ -39,7 +39,7 @@ iterate:
   faith_n: 30
   workers: 8
 
-final:                 # thesis run (week of 3-10 Oct 2026; see docs/ULTRAPLAN.md "Final run plan")
+final:                 # thesis run (3-10 Oct 2026)
   datasets: ieee,elliptic
   results: results_final
   cases_dir: results_final/cases   # case sets live WITH the results, so every session (and the
@@ -83,7 +83,7 @@ iterate2:             # iterate #2: context-aware serialisation + 0-100 scores +
   faith_n: 30
   workers: 8
 
-harness:              # supplementary designs (decision log 5 Oct, A25): S star, R rule guard, O3 review + GNN
+harness:              # supplementary designs (decision log 5 Oct; not run): S star, R rule guard, O3 review + GNN
   datasets: ieee,elliptic
   results: results_harness
   cases_dir: results_harness/cases  # copied from `final` by stage hdata: the same case IDs and few-shot block
@@ -123,7 +123,7 @@ smoke_harness:        # mock check of `harness` (CI); reuses the smoke case sets
   faith_n: 20
   workers: 4
 
-ds3:                  # PaySim reduced replication (A25/A28); runs only after the supervisor's OK (P5)
+ds3:                  # PaySim reduced replication (decision log 5 Oct; not run)
   datasets: paysim
   results: results_ds3
   cases_dir: results_ds3/cases

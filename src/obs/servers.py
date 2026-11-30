@@ -1,9 +1,9 @@
-"""Model-server watchdog for the Kaggle worker (robustness plan E13, E11).
+"""Model-server watchdog for GPU sessions (robustness plan E13, E11).
 
   heal(servers)        restart any `ollama serve` that stopped answering (OOM, CUDA error), same env
   save_logs(...)       copy the tail of each server log into the results folder (pushed with the shard)
 
-Called by kaggle/worker.py before each stage attempt, so the in-session stage retry after an exit 76
+Called before each stage attempt, so the in-session stage retry after an exit 76
 runs against a live server instead of failing again. Neither function can raise into the worker.
 A restarted server serves the same pulled weights; nothing about the calls changes.
 """

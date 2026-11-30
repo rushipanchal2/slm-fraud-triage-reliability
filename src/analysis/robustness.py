@@ -1,4 +1,4 @@
-"""Robustness appendix tables B2-B4 (ERROR_HANDLING_PLAN §B, ULTRAPLAN v7 WP7). Read-only.
+"""Robustness appendix tables B2-B4. Read-only.
 
 Inputs are the files the scheduler exports with the run (thesis_results/<profile>/run_logs/: missingness.csv,
 events/<ds>.jsonl, meta/<COND>_<ds>.json) and the automatic audit (thesis_results/<profile>/audit.json).

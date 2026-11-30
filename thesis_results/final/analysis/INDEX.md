@@ -6,7 +6,6 @@ Profile `final` · datasets ieee, elliptic · generated 2026-10-31 16:08 UTC · 
 |---|---|
 | `FINDINGS.md` / `findings.json` | Every pre-registered hypothesis with verdict, estimate, 95% CI, evidence |
 | `SCORECARD.md` / `scorecard.csv` | Design scorecard, ranks, Pareto front, run quality |
-| `RESULTS_DRAFT.md` | Chapter 5 skeleton (rewrite in your own words) |
 | `tables/T*.csv/.md/.tex` | Thesis tables |
 | `figures/F*.png/.svg` | Thesis figures (300 dpi) |
 | `deck/slides_15_17.json` | Content for deck results slides |
